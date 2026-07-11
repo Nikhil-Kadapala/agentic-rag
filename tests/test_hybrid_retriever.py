@@ -12,15 +12,31 @@ from agentic_rag.vectorstore import IndexEntry, IndexManifest, SearchIndex, save
 
 
 class _FakeEmbedder(Embedder):
-    """Returns a fixed query vector — stands in for the Gemini embedder."""
+    """Returns a fixed query vector — stands in for a real embedder.
 
-    name = "fake"
+    Defaults its identity to the Gemini index identity the test manifests use,
+    so a plain fake reads as "the same embedder that built the index". Pass a
+    different ``model`` (or use a subclass with a different ``name``) to
+    simulate querying with a mismatched provider/model.
+    """
 
-    def __init__(self, query_vector: list[float]) -> None:
+    name = "gemini"
+
+    def __init__(
+        self, query_vector: list[float], *, model: str = "gemini-embedding-001"
+    ) -> None:
         self._vec = query_vector
+        self.model = model
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         return [list(self._vec) for _ in texts]
+
+
+class _OtherProviderEmbedder(_FakeEmbedder):
+    """Same model string as the Gemini fake, but a different provider slug —
+    proves the retriever validates on provider identity, not the model kwarg."""
+
+    name = "openai"
 
 
 def test_cosine_similarity() -> None:
@@ -207,9 +223,22 @@ class TestManifestValidation:
 
     def test_dense_on_model_mismatch_raises(self, mock_index_path: Path) -> None:
         save_manifest(_manifest(embedding_model="some-other-model"), mock_index_path)
-        with pytest.raises(ValueError, match="does not match the index's embedding model"):
+        with pytest.raises(ValueError, match="does not match the index's build embedder"):
             HybridRetriever(
                 mock_index_path, embedder=_FakeEmbedder([1.0, 0.0, 0.0]), mode="dense"
+            )
+
+    def test_dense_on_provider_mismatch_raises(self, mock_index_path: Path) -> None:
+        # Gemini-built index queried with a different provider whose model
+        # string coincidentally matches. Caught because validation compares the
+        # embedder's own identity, not the `model` kwarg (which defaults to the
+        # Gemini model and would spuriously match). Regression for gap #1.
+        save_manifest(_manifest(), mock_index_path)
+        with pytest.raises(ValueError, match="does not match the index's build embedder"):
+            HybridRetriever(
+                mock_index_path,
+                embedder=_OtherProviderEmbedder([1.0, 0.0, 0.0]),
+                mode="dense",
             )
 
     def test_hybrid_on_model_mismatch_degrades_to_bm25(
@@ -239,3 +268,30 @@ class TestManifestValidation:
         save_manifest(_manifest(embedding_model="some-other-model"), mock_index_path)
         retriever = HybridRetriever(mock_index_path, api_key="dummy", mode="bm25")
         assert retriever.retrieve("scrape a page").chunks
+
+
+class TestDimensionGuard:
+    """The retriever refuses a query vector whose dimensionality differs from
+    the indexed vectors, instead of letting cosine similarity silently truncate
+    via zip() into a meaningless score. Regression for gap #2."""
+
+    def test_dense_on_dim_mismatch_raises(self, mock_index_path: Path) -> None:
+        # Index vectors are 3-dim; a 4-dim query vector is a definitive
+        # embedding-space mismatch. No manifest, so the load-time identity check
+        # passes and this isolates the query-time dims guard.
+        retriever = HybridRetriever(
+            mock_index_path, embedder=_FakeEmbedder([1.0, 0.0, 0.0, 0.0]), mode="dense"
+        )
+        with pytest.raises(ValueError, match="dimensionality"):
+            retriever.retrieve("map structure")
+
+    def test_hybrid_on_dim_mismatch_degrades_to_bm25(
+        self, mock_index_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        retriever = HybridRetriever(
+            mock_index_path, embedder=_FakeEmbedder([1.0, 0.0, 0.0, 0.0]), mode="hybrid"
+        )
+        result = retriever.retrieve("scrape a page")
+        assert "dimensionality" in capsys.readouterr().err
+        # Dense path dropped; BM25 still ranks the lexical match first.
+        assert result.chunks[0].source == "scrape.md"

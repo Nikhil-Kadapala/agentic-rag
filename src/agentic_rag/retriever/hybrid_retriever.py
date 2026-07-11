@@ -104,11 +104,20 @@ class HybridRetriever(Retriever):
                         "Rebuild with: python -m agentic_rag index"
                     )
                 # hybrid: the dummy-embedding warning below degrades to BM25 at query time
-            elif self._embedder is not None and self.manifest.embedding_model != self.model:
+            elif self._embedder is not None and (
+                self.manifest.embedder != self._embedder.name
+                or self.manifest.embedding_model != self._embedder.model
+            ):
+                # Compare the query embedder's OWN identity (provider + model),
+                # not the `model` kwarg — the two can drift when an embedder is
+                # injected without updating `model=`, which would silently pass
+                # a mismatched provider (e.g. querying an OpenAI-built index
+                # with the default Gemini model string).
                 msg = (
-                    f"Query embedding model '{self.model}' does not match the index's "
-                    f"embedding model '{self.manifest.embedding_model}' "
-                    f"(manifest in '{index_path.parent}')."
+                    f"Query embedder '{self._embedder.name}' (model '{self._embedder.model}') "
+                    f"does not match the index's build embedder '{self.manifest.embedder}' "
+                    f"(model '{self.manifest.embedding_model}') recorded in the manifest at "
+                    f"'{index_path.parent}'. Rebuild the index or query with the matching embedder."
                 )
                 if self.mode == "dense":
                     raise ValueError(msg)
@@ -169,7 +178,30 @@ class HybridRetriever(Retriever):
                         raise exc
                     mode = "bm25"  # downgrade to BM25 on failure
 
-                if query_vector and mode in ("hybrid", "dense"):
+                index_dim = len(self.index.embeddings[0]) if self.index.embeddings else 0
+                dim_mismatch = (
+                    query_vector is not None
+                    and index_dim
+                    and not self._has_dummy_embeddings
+                    and len(query_vector) != index_dim
+                )
+                if dim_mismatch and mode in ("hybrid", "dense"):
+                    # Definitive embedding-space mismatch: the query vector's
+                    # dimensionality differs from the indexed vectors, so the
+                    # query embedder differs from the one that built the index.
+                    # cosine similarity would silently truncate via zip() into a
+                    # meaningless score, so refuse the dense path outright. (The
+                    # dummy-zero-embedding case is handled separately above.)
+                    dim_msg = (
+                        f"Query embedding dimensionality ({len(query_vector) if query_vector else 0}) "
+                        f"does not match the index's ({index_dim}); the query embedder differs from "
+                        "the one that built the index. Rebuild with: python -m agentic_rag index"
+                    )
+                    if mode == "dense":
+                        raise ValueError(dim_msg)
+                    sys.stderr.write(f"⚠️  {dim_msg} Falling back to BM25 for the dense path.\n")
+                    mode = "bm25"
+                elif query_vector and mode in ("hybrid", "dense"):
                     similarities = [
                         _cosine_similarity(query_vector, emb, norm)
                         for emb, norm in zip(self.index.embeddings, self.norms)
