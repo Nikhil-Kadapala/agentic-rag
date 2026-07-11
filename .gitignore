@@ -216,3 +216,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- agentic-rag project ---
+
+# Index artifacts: rebuildable from the corpus (python -m agentic_rag index)
+indexes/
+# Guard against index/eval outputs landing inside the package again
+src/agentic_rag/data/
+
+# Eval outputs and local datasets
+data/
+
+# Firecrawl CLI state
+.firecrawl/
