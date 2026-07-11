@@ -9,6 +9,7 @@ dependencies = [
     "pydantic-settings",
     "google-genai",
     "rank-bm25",
+    "flashrank",
 ]
 
 [dependency-groups]
@@ -42,4 +43,9 @@ files = ["src"]
 [[tool.mypy.overrides]]
 # rank-bm25 ships no type stubs and no py.typed marker
 module = "rank_bm25"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# flashrank ships no type stubs and no py.typed marker
+module = "flashrank"
 ignore_missing_imports = true
