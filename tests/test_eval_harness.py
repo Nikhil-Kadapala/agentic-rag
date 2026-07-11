@@ -66,6 +66,53 @@ def test_mrr_and_hit_rate_calculations() -> None:
     assert len(report.queries) == 12
 
 
+def test_eval_over_fetches_and_reranks() -> None:
+    # Retriever surfaces the expected doc at rank 2 (behind a distractor).
+    def side_effect(query: str, *, top_k: int) -> RetrievalResult:
+        if "scrape" in query:
+            return RetrievalResult(
+                query=query,
+                chunks=[
+                    DocChunk(source="dummy.md", line_start=1, line_end=2, text="foo"),
+                    DocChunk(source="features/scrape.md", line_start=1, line_end=2, text="bar"),
+                ],
+            )
+        return RetrievalResult(query=query, chunks=[])
+
+    mock_retriever = MagicMock()
+    mock_retriever.retrieve.side_effect = side_effect
+
+    class _PromoteScrapeReranker:
+        """Moves any features/scrape.md chunk to the front."""
+
+        name = "fake"
+
+        def rerank(
+            self, query: str, retrieval: RetrievalResult, *, top_k: int = 5
+        ) -> RetrievalResult:
+            ordered = sorted(
+                retrieval.chunks, key=lambda c: c.source != "features/scrape.md"
+            )
+            return RetrievalResult(query=retrieval.query, chunks=ordered[:top_k])
+
+    report = run_eval_for_mode(
+        mock_retriever,
+        mode="bm25+rerank",
+        top_k=5,
+        reranker=_PromoteScrapeReranker(),
+        retrieve_k=10,
+    )
+
+    # Every retrieval over-fetched retrieve_k, not top_k.
+    assert all(
+        call.kwargs["top_k"] == 10 for call in mock_retriever.retrieve.call_args_list
+    )
+    # The reranker promoted scrape.md from rank 2 to rank 1.
+    scrape_q = next(q for q in report.queries if "scrape" in q.query)
+    assert scrape_q.first_match_rank == 1
+    assert scrape_q.hit_at_1 is True
+
+
 def test_comparison_markdown_generation() -> None:
     # Minimal report mocks
     q_result = QueryResult(

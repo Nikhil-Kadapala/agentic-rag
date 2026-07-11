@@ -12,6 +12,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from agentic_rag.reranker.base import Reranker
 from agentic_rag.retriever.base import Retriever
 
 
@@ -116,16 +117,23 @@ def run_eval_for_mode(
     mode: str,
     *,
     top_k: int = 5,
+    reranker: Reranker | None = None,
+    retrieve_k: int | None = None,
 ) -> EvalReport:
     """Run evaluation for a single retrieval mode.
 
     The retriever must already be configured for the mode; `mode` is only
-    the label under which the report is filed.
+    the label under which the report is filed. When a `reranker` is supplied,
+    each query over-fetches `retrieve_k` candidates and the reranker trims them
+    to `top_k` before scoring — the same Retrieve → Rerank path the pipeline uses.
     """
     query_results = []
 
     for case in EVAL_DATASET:
-        result = retriever.retrieve(case.query, top_k=top_k)
+        fetch_k = retrieve_k if (reranker is not None and retrieve_k) else top_k
+        result = retriever.retrieve(case.query, top_k=fetch_k)
+        if reranker is not None:
+            result = reranker.rerank(case.query, result, top_k=top_k)
         retrieved_sources = [chunk.source for chunk in result.chunks]
         
         first_match_rank = None

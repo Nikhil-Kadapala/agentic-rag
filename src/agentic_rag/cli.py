@@ -46,6 +46,7 @@ from agentic_rag.eval.eval_harness import (
 from agentic_rag.generator import make_generator
 from agentic_rag.pipeline import Pipeline
 from agentic_rag.reranker import make_reranker
+from agentic_rag.reranker.base import Reranker
 from agentic_rag.retriever.hybrid_retriever import HybridRetriever
 from agentic_rag.stages import GenerateInput, IndexInput, RerankInput, SearchInput
 
@@ -94,6 +95,20 @@ def _build_retriever(settings: Settings, mode: str) -> HybridRetriever:
         api_key=_api_key(),
         mode=mode,
     )
+
+
+def _build_reranker(settings: Settings, name: str) -> Reranker | None:
+    """Build a Reranker, or None for the no-op identity default.
+
+    Returning None (not an IdentityReranker) keeps the pipeline on its plain
+    retrieve → generate path with no over-fetch when reranking is off.
+    """
+    if name in ("", "identity", "none"):
+        return None
+    cfg: dict[str, Any] = {}
+    if name == "flashrank":
+        cfg["model"] = settings.rerank_model
+    return make_reranker(name, **cfg)
 
 
 # ---------------------------------------------------------------------------
@@ -194,8 +209,15 @@ def _run_ask(args: argparse.Namespace, settings: Settings) -> int:
         print(f"\n❌ Error: {exc}\n", file=sys.stderr)
         return 1
 
+    reranker_name = args.reranker if args.reranker is not None else settings.reranker
+    retrieve_k = args.retrieve_k if args.retrieve_k is not None else settings.retrieve_k
+    reranker = _build_reranker(settings, reranker_name)
+
     if args.retrieve_only:
-        retrieval = retriever.retrieve(args.query, top_k=args.top_k)
+        fetch_k = retrieve_k if reranker is not None else args.top_k
+        retrieval = retriever.retrieve(args.query, top_k=fetch_k)
+        if reranker is not None:
+            retrieval = reranker.rerank(args.query, retrieval, top_k=args.top_k)
         print(f"\n📚 Retrieved {len(retrieval.chunks)} chunks for: \"{args.query}\" (mode: {args.mode})\n")
         for i, chunk in enumerate(retrieval.chunks, 1):
             print(f"  [{i}] {chunk.source} (lines {chunk.line_start}-{chunk.line_end}, "
@@ -207,9 +229,9 @@ def _run_ask(args: argparse.Namespace, settings: Settings) -> int:
         return 0
 
     generator = make_generator("gemini", api_key=_api_key(), model=args.model)
-    pipeline = Pipeline(retriever, generator)
+    pipeline = Pipeline(retriever, generator, reranker=reranker)
 
-    result = pipeline.run(args.query, top_k=args.top_k)
+    result = pipeline.run(args.query, top_k=args.top_k, retrieve_k=retrieve_k)
 
     # Print answer
     print(f"\n{result.answer}\n")
@@ -254,7 +276,12 @@ def _run_eval(args: argparse.Namespace, settings: Settings) -> int:
             print(f"❌ Error: GEMINI_API_KEY is not set. Cannot run evaluation in '{args.mode}' mode.", file=sys.stderr)
             return 1
 
-    print(f"📊 Running retrieval evaluation for modes: {', '.join(modes_to_run)}...")
+    reranker_name = args.reranker if args.reranker is not None else settings.reranker
+    retrieve_k = args.retrieve_k if args.retrieve_k is not None else settings.retrieve_k
+    reranker = _build_reranker(settings, reranker_name)
+
+    suffix = f" + {reranker_name} rerank" if reranker is not None else ""
+    print(f"📊 Running retrieval evaluation for modes: {', '.join(modes_to_run)}{suffix}...")
     reports = []
     for m in modes_to_run:
         try:
@@ -262,7 +289,11 @@ def _run_eval(args: argparse.Namespace, settings: Settings) -> int:
         except (FileNotFoundError, ValueError) as exc:
             print(f"\n❌ Error: {exc}\n", file=sys.stderr)
             return 1
-        report = run_eval_for_mode(retriever, mode=m, top_k=args.top_k)
+        # Label reranked runs distinctly so the comparison table separates them.
+        label = f"{m}+rerank" if reranker is not None else m
+        report = run_eval_for_mode(
+            retriever, mode=label, top_k=args.top_k, reranker=reranker, retrieve_k=retrieve_k
+        )
         reports.append(report)
 
     # Write reports
@@ -364,12 +395,28 @@ def _build_parser() -> argparse.ArgumentParser:
     p_ask.add_argument(
         "--retrieve-only", action="store_true", help="Only run the retriever, skip generation."
     )
+    p_ask.add_argument(
+        "--reranker", default=None,
+        help="Reranker: 'identity' (off) or 'flashrank' (default: from config, 'identity').",
+    )
+    p_ask.add_argument(
+        "--retrieve-k", type=int, default=None,
+        help="Candidates to over-fetch before reranking (default: from config, 20).",
+    )
 
     p_eval = sub.add_parser("eval", help="Run the retrieval evaluation harness.")
     p_eval.add_argument("--top-k", type=int, default=5, help="Chunks to retrieve (default: 5).")
     p_eval.add_argument(
         "--mode", choices=["hybrid", "bm25", "dense", "all"], default="all",
         help="Retrieval mode(s) to evaluate (default: all).",
+    )
+    p_eval.add_argument(
+        "--reranker", default=None,
+        help="Reranker: 'identity' (off) or 'flashrank' to measure the rerank delta.",
+    )
+    p_eval.add_argument(
+        "--retrieve-k", type=int, default=None,
+        help="Candidates to over-fetch before reranking (default: from config, 20).",
     )
 
     return parser

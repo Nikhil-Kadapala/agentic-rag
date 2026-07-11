@@ -32,6 +32,14 @@ class Settings(BaseSettings):
     hybrid_rrf_k: float = 60.0
     hybrid_score_fusion_alpha: float = 0.5
 
+    # Reranking (post-retrieval): over-fetch `retrieve_k` candidates, then a
+    # Reranker re-scores and trims to `default_top_k`. "identity" is the no-op
+    # default (off, unchanged behavior); set "flashrank" for the local
+    # cross-encoder. `retrieve_k` only takes effect when a real reranker runs.
+    reranker: str = "identity"
+    rerank_model: str = "ms-marco-MiniLM-L-12-v2"
+    retrieve_k: int = 20
+
     model_config = SettingsConfigDict(env_prefix="AGENTIC_RAG_")
 
     def resolved_index_path(self) -> Path:

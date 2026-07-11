@@ -22,6 +22,21 @@ class FakeRetriever:
         return RetrievalResult(query=query, chunks=self.chunks[:top_k])
 
 
+class FakeReranker:
+    """Reverses retrieval order and trims to top_k — a visible reorder that
+    also records how many candidates it was handed (to assert over-fetch)."""
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, int, int]] = []
+
+    def rerank(
+        self, query: str, retrieval: RetrievalResult, *, top_k: int = 5
+    ) -> RetrievalResult:
+        self.calls.append((query, len(retrieval.chunks), top_k))
+        reordered = list(reversed(retrieval.chunks))[:top_k]
+        return RetrievalResult(query=retrieval.query, chunks=reordered)
+
+
 def _make_chunks(n: int = 3) -> list[DocChunk]:
     return [
         DocChunk(
@@ -97,3 +112,36 @@ class TestPipeline:
             assert "file" in src
             assert "lines" in src
             assert "score" in src
+
+    def test_pipeline_reranks_with_overfetch(self) -> None:
+        retriever = FakeRetriever(_make_chunks(10))
+        reranker = FakeReranker()
+        pipeline = Pipeline(retriever, _make_mock_generator(), reranker=reranker)
+
+        result = pipeline.run("q", top_k=3, retrieve_k=8)
+
+        # Over-fetched 8 candidates, reranker trimmed to 3.
+        assert retriever.calls == [("q", 8)]
+        assert reranker.calls == [("q", 8, 3)]
+        assert result.metrics["chunks_fetched"] == 8
+        assert result.metrics["chunks_retrieved"] == 3
+        assert "rerank_ms" in result.metrics
+
+        # FakeReranker reversed the 8 fetched (doc_0..doc_7) and kept the first 3.
+        sources = [c.source for c in result.retrieval.chunks]
+        assert sources == [
+            "features/doc_7.md",
+            "features/doc_6.md",
+            "features/doc_5.md",
+        ]
+
+    def test_pipeline_without_reranker_ignores_retrieve_k(self) -> None:
+        retriever = FakeRetriever(_make_chunks(10))
+        pipeline = Pipeline(retriever, _make_mock_generator())  # reranker=None
+
+        result = pipeline.run("q", top_k=3, retrieve_k=8)
+
+        # No reranker: retrieve top_k directly, retrieve_k is ignored.
+        assert retriever.calls == [("q", 3)]
+        assert "rerank_ms" not in result.metrics
+        assert "chunks_fetched" not in result.metrics
