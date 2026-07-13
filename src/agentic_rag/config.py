@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     # Reranker re-scores and trims to `default_top_k`. "identity" is the no-op
     # default (off, unchanged behavior); set "flashrank" for the local
     # cross-encoder. `retrieve_k` only takes effect when a real reranker runs.
+    # NOTE: default deliberately held at identity — the reranker/mode call is
+    # deferred until the larger golden eval set exists (12 queries is noise).
     reranker: str = "identity"
     rerank_model: str = "ms-marco-MiniLM-L-12-v2"
     retrieve_k: int = 20

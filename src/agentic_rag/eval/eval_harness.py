@@ -17,76 +17,37 @@ from agentic_rag.retriever.base import Retriever
 
 
 class EvalTestCase(BaseModel):
-    """Ground truth query and its expected source documents."""
+    """Ground truth query and its expected source documents.
+
+    `doc_type` ("prose" | "api-ref") marks whether the gold doc is answerable
+    via prose or is YAML/OpenAPI-heavy — the split that separates lexical-
+    from semantic-friendly queries. `origin` ("anchor" | "synthetic") tracks
+    hand-curated vs LLM-generated cases; `verified` flags human sign-off.
+    """
 
     query: str
     expected_sources: list[str] = Field(default_factory=list)
     category: str
+    doc_type: str = "prose"
+    origin: str = "anchor"
+    verified: bool = True
 
 
-# 12 representative queries representing various search behaviors over the Firecrawl docs
-EVAL_DATASET = [
-    EvalTestCase(
-        query="how to scrape a webpage",
-        expected_sources=["features/scrape.md"],
-        category="Concept",
-    ),
-    EvalTestCase(
-        query="what is the crawl endpoint",
-        expected_sources=["api-reference/endpoint/crawl-post.md"],
-        category="API",
-    ),
-    EvalTestCase(
-        query="how do I use map search",
-        expected_sources=["features/map.md", "api-reference/endpoint/map.md"],
-        category="API",
-    ),
-    EvalTestCase(
-        query="connect firecrawl to dify",
-        expected_sources=["developer-guides/workflow-automation/dify.md"],
-        category="Integration",
-    ),
-    EvalTestCase(
-        query="python sdk get started",
-        expected_sources=["quickstarts/python.md", "sdks/overview.md"],
-        category="SDK",
-    ),
-    EvalTestCase(
-        query="how to set up mcp server",
-        expected_sources=["mcp-server.md"],
-        category="Server",
-    ),
-    EvalTestCase(
-        query="what is lockdown mode",
-        expected_sources=["features/lockdown.md"],
-        category="Concept",
-    ),
-    EvalTestCase(
-        query="error codes and rate limit guidance",
-        expected_sources=["api-reference/errors.md"],
-        category="Concept",
-    ),
-    EvalTestCase(
-        query="browser interact playwright execution",
-        expected_sources=["features/interact.md", "api-reference/endpoint/browser-execute.md"],
-        category="Advanced",
-    ),
-    EvalTestCase(
-        query="how to generate brand style guides",
-        expected_sources=["developer-guides/cookbooks/brand-style-guide-generator-cookbook.md"],
-        category="Cookbook",
-    ),
-    EvalTestCase(
-        query="scrape amazon products",
-        expected_sources=["developer-guides/common-sites/amazon.md"],
-        category="Guide",
-    ),
-    EvalTestCase(
-        query="what is fire-1 extract agent",
-        expected_sources=["agents/fire-1-extract.md"],
-        category="Agent",
-    ),
-]
+GOLDEN_SET_PATH = Path(__file__).with_name("golden_set.json")
+
+
+def load_golden_set(path: Path = GOLDEN_SET_PATH) -> list[EvalTestCase]:
+    """Load the retrieval golden set from its JSON file.
+
+    The JSON is the source of truth (see golden_set.json). Kept as data, not
+    code, so the set can grow to hundreds of cases without churning this module.
+    """
+    payload = json.loads(path.read_text())
+    return [EvalTestCase.model_validate(case) for case in payload["cases"]]
+
+
+# Loaded once at import; callers may pass an explicit dataset to run_eval_for_mode.
+EVAL_DATASET = load_golden_set()
 
 
 @dataclass
@@ -100,6 +61,7 @@ class QueryResult:
     hit_at_1: bool
     hit_at_3: bool
     hit_at_5: bool
+    doc_type: str = "prose"
 
 
 @dataclass
@@ -119,6 +81,7 @@ def run_eval_for_mode(
     top_k: int = 5,
     reranker: Reranker | None = None,
     retrieve_k: int | None = None,
+    dataset: list[EvalTestCase] | None = None,
 ) -> EvalReport:
     """Run evaluation for a single retrieval mode.
 
@@ -126,10 +89,14 @@ def run_eval_for_mode(
     the label under which the report is filed. When a `reranker` is supplied,
     each query over-fetches `retrieve_k` candidates and the reranker trims them
     to `top_k` before scoring — the same Retrieve → Rerank path the pipeline uses.
+
+    `dataset` defaults to the loaded golden set; pass an explicit list to eval a
+    subset (e.g. anchors only) or a fixture in tests.
     """
+    cases = dataset if dataset is not None else EVAL_DATASET
     query_results = []
 
-    for case in EVAL_DATASET:
+    for case in cases:
         fetch_k = retrieve_k if (reranker is not None and retrieve_k) else top_k
         result = retriever.retrieve(case.query, top_k=fetch_k)
         if reranker is not None:
@@ -155,10 +122,11 @@ def run_eval_for_mode(
                 hit_at_1=first_match_rank == 1,
                 hit_at_3=first_match_rank is not None and first_match_rank <= 3,
                 hit_at_5=first_match_rank is not None and first_match_rank <= 5,
+                doc_type=case.doc_type,
             )
         )
         
-    num_queries = len(EVAL_DATASET)
+    num_queries = len(cases)
     hit_rate_at_1 = sum(1 for q in query_results if q.hit_at_1) / num_queries
     hit_rate_at_3 = sum(1 for q in query_results if q.hit_at_3) / num_queries
     hit_rate_at_5 = sum(1 for q in query_results if q.hit_at_5) / num_queries
@@ -174,6 +142,33 @@ def run_eval_for_mode(
     )
 
 
+def _subset_mrr(queries: list[QueryResult], predicate: object) -> tuple[int, float, float]:
+    """(count, hit@3 rate, MRR) for the subset of queries matching predicate."""
+    sub = [q for q in queries if predicate(q)]  # type: ignore[operator]
+    n = len(sub)
+    if n == 0:
+        return 0, 0.0, 0.0
+    hit3 = sum(1 for q in sub if q.hit_at_3) / n
+    mrr = sum(q.reciprocal_rank for q in sub) / n
+    return n, hit3, mrr
+
+
+def _doc_type_breakdown(reports: list[EvalReport]) -> list[str]:
+    """Per-doc_type (prose vs api-ref) Hit@3 / MRR, the lexical-vs-semantic split."""
+    doc_types = sorted({q.doc_type for q in reports[0].queries})
+    lines = ["", "## By doc_type (prose vs api-ref)", ""]
+    header = ["Retrieval Mode"] + [f"{dt} Hit@3 / MRR (n)" for dt in doc_types]
+    lines.append("| " + " | ".join(header) + " |")
+    lines.append("|" + "|".join(["---"] * len(header)) + "|")
+    for r in reports:
+        cells = [f"**{r.mode.upper()}**"]
+        for dt in doc_types:
+            n, hit3, mrr = _subset_mrr(r.queries, lambda q, dt=dt: q.doc_type == dt)
+            cells.append(f"{hit3:.0%} / {mrr:.3f} ({n})")
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines
+
+
 def generate_comparison_markdown(reports: list[EvalReport]) -> str:
     """Generate a side-by-side comparison report in Markdown."""
     lines = [
@@ -186,13 +181,15 @@ def generate_comparison_markdown(reports: list[EvalReport]) -> str:
         "| Retrieval Mode | Hit Rate @ 1 | Hit Rate @ 3 | Hit Rate @ 5 | MRR @ 5 |",
         "|---|---|---|---|---|",
     ]
-    
+
     for r in reports:
         lines.append(
             f"| **{r.mode.upper()}** | {r.hit_rate_at_1:.2%} | {r.hit_rate_at_3:.2%} | "
             f"{r.hit_rate_at_5:.2%} | {r.mrr_at_5:.4f} |"
         )
-        
+
+    lines.extend(_doc_type_breakdown(reports))
+
     lines.extend([
         "",
         "---",
