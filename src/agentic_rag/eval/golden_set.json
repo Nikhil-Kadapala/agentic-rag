@@ -1,0 +1,813 @@
+{
+  "schema_version": 1,
+  "description": "Retrieval golden set for the Firecrawl docs corpus. 'anchor' cases are hand-curated and human-verified; 'synthetic' cases are LLM-generated (one realistic query per source doc), leakage-checked, and spot-checked. doc_type ('prose' | 'api-ref') marks whether the gold doc is answerable via prose or is YAML/OpenAPI-heavy \u2014 the split that drives lexical-vs-semantic retrieval behavior.",
+  "cases": [
+    {
+      "query": "how to scrape a webpage",
+      "expected_sources": [
+        "features/scrape.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "what is the crawl endpoint",
+      "expected_sources": [
+        "api-reference/endpoint/crawl-post.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "how do I use map search",
+      "expected_sources": [
+        "features/map.md",
+        "api-reference/endpoint/map.md"
+      ],
+      "category": "API",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "connect firecrawl to dify",
+      "expected_sources": [
+        "developer-guides/workflow-automation/dify.md"
+      ],
+      "category": "Integration",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "python sdk get started",
+      "expected_sources": [
+        "quickstarts/python.md",
+        "sdks/overview.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "how to set up mcp server",
+      "expected_sources": [
+        "mcp-server.md"
+      ],
+      "category": "Concept",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "what is lockdown mode",
+      "expected_sources": [
+        "features/lockdown.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "error codes and rate limit guidance",
+      "expected_sources": [
+        "api-reference/errors.md"
+      ],
+      "category": "API",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "browser interact playwright execution",
+      "expected_sources": [
+        "features/interact.md",
+        "api-reference/endpoint/browser-execute.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "how to generate brand style guides",
+      "expected_sources": [
+        "developer-guides/cookbooks/brand-style-guide-generator-cookbook.md"
+      ],
+      "category": "Cookbook",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "scrape amazon products",
+      "expected_sources": [
+        "developer-guides/common-sites/amazon.md"
+      ],
+      "category": "Guide",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "what is fire-1 extract agent",
+      "expected_sources": [
+        "agents/fire-1-extract.md"
+      ],
+      "category": "Agent",
+      "doc_type": "prose",
+      "origin": "anchor",
+      "verified": true
+    },
+    {
+      "query": "how to get research paper information by id",
+      "expected_sources": [
+        "api-reference/endpoint/research-paper.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/research-paper.md"
+    },
+    {
+      "query": "how to list my firecrawl monitors",
+      "expected_sources": [
+        "api-reference/endpoint/monitor-list.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/monitor-list.md"
+    },
+    {
+      "query": "how to manually run a monitor",
+      "expected_sources": [
+        "api-reference/endpoint/monitor-run.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/monitor-run.md"
+    },
+    {
+      "query": "how to stop a firecrawl job",
+      "expected_sources": [
+        "api-reference/endpoint/crawl-delete.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/crawl-delete.md"
+    },
+    {
+      "query": "how to delete a firecrawl monitor",
+      "expected_sources": [
+        "api-reference/endpoint/monitor-delete.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/monitor-delete.md"
+    },
+    {
+      "query": "how to list my active crawl jobs",
+      "expected_sources": [
+        "api-reference/endpoint/crawl-active.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/crawl-active.md"
+    },
+    {
+      "query": "find research papers related by intent",
+      "expected_sources": [
+        "api-reference/endpoint/research-related-papers.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/research-related-papers.md"
+    },
+    {
+      "query": "how to know when batch scrape finishes",
+      "expected_sources": [
+        "api-reference/endpoint/webhook-batch-scrape-completed.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/webhook-batch-scrape-completed.md"
+    },
+    {
+      "query": "check firecrawl job progress",
+      "expected_sources": [
+        "api-reference/endpoint/crawl-get.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/crawl-get.md"
+    },
+    {
+      "query": "how to retrieve batch scrape job errors",
+      "expected_sources": [
+        "api-reference/endpoint/batch-scrape-get-errors.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/batch-scrape-get-errors.md"
+    },
+    {
+      "query": "how to submit search feedback",
+      "expected_sources": [
+        "api-reference/endpoint/search-feedback.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/search-feedback.md"
+    },
+    {
+      "query": "check firecrawl batch scrape job status",
+      "expected_sources": [
+        "api-reference/endpoint/batch-scrape-get.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/batch-scrape-get.md"
+    },
+    {
+      "query": "webhook event for page scraped",
+      "expected_sources": [
+        "api-reference/endpoint/webhook-crawl-page.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/webhook-crawl-page.md"
+    },
+    {
+      "query": "how to parse a local document",
+      "expected_sources": [
+        "features/parse.md",
+        "api-reference/endpoint/parse.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/parse.md"
+    },
+    {
+      "query": "how to get errors from a crawl job",
+      "expected_sources": [
+        "api-reference/endpoint/crawl-get-errors.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/crawl-get-errors.md"
+    },
+    {
+      "query": "automate browser actions on a scraped page",
+      "expected_sources": [
+        "api-reference/endpoint/scrape-execute.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/scrape-execute.md"
+    },
+    {
+      "query": "how to search github issues with firecrawl api",
+      "expected_sources": [
+        "api-reference/endpoint/research-github-search.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/research-github-search.md"
+    },
+    {
+      "query": "webhook notification for batch scrape job start",
+      "expected_sources": [
+        "api-reference/endpoint/webhook-batch-scrape-started.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/webhook-batch-scrape-started.md"
+    },
+    {
+      "query": "how to get monitor check details by ID",
+      "expected_sources": [
+        "api-reference/endpoint/monitor-check-get.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/monitor-check-get.md"
+    },
+    {
+      "query": "how to search research papers by author",
+      "expected_sources": [
+        "api-reference/endpoint/research-search-papers.md"
+      ],
+      "category": "API",
+      "doc_type": "api-ref",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "api-reference/endpoint/research-search-papers.md"
+    },
+    {
+      "query": "how to add firecrawl to sourcegraph amp",
+      "expected_sources": [
+        "quickstarts/amp.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/amp.md"
+    },
+    {
+      "query": "firecrawl .net quick start",
+      "expected_sources": [
+        "quickstarts/dotnet.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/dotnet.md"
+    },
+    {
+      "query": "add firecrawl web scraping to opencode",
+      "expected_sources": [
+        "quickstarts/opencode.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/opencode.md"
+    },
+    {
+      "query": "how to add firecrawl to antigravity",
+      "expected_sources": [
+        "quickstarts/antigravity.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/antigravity.md"
+    },
+    {
+      "query": "Setup Firecrawl on Vercel",
+      "expected_sources": [
+        "quickstarts/vercel-marketplace.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/vercel-marketplace.md"
+    },
+    {
+      "query": "how to use firecrawl in java",
+      "expected_sources": [
+        "quickstarts/java.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/java.md"
+    },
+    {
+      "query": "how to use firecrawl in ruby",
+      "expected_sources": [
+        "quickstarts/ruby.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/ruby.md"
+    },
+    {
+      "query": "build web scraping api fastify firecrawl",
+      "expected_sources": [
+        "quickstarts/fastify.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/fastify.md"
+    },
+    {
+      "query": "how to use firecrawl with nous hermes",
+      "expected_sources": [
+        "quickstarts/nous-research.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/nous-research.md"
+    },
+    {
+      "query": "how to use Firecrawl with NestJS",
+      "expected_sources": [
+        "quickstarts/nestjs.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/nestjs.md"
+    },
+    {
+      "query": "integrate firecrawl with next.js app router",
+      "expected_sources": [
+        "quickstarts/nextjs.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/nextjs.md"
+    },
+    {
+      "query": "firecrawl fastapi integration example",
+      "expected_sources": [
+        "quickstarts/fastapi.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/fastapi.md"
+    },
+    {
+      "query": "build web scraping api with express",
+      "expected_sources": [
+        "quickstarts/express.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/express.md"
+    },
+    {
+      "query": "how to integrate firecrawl into cursor",
+      "expected_sources": [
+        "quickstarts/cursor.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/cursor.md"
+    },
+    {
+      "query": "add Firecrawl web scraping to Codex CLI",
+      "expected_sources": [
+        "quickstarts/codex-cli.md"
+      ],
+      "category": "SDK",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "quickstarts/codex-cli.md"
+    },
+    {
+      "query": "firecrawl customize scrape options and formats",
+      "expected_sources": [
+        "advanced-scraping-guide.md"
+      ],
+      "category": "Concept",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "advanced-scraping-guide.md"
+    },
+    {
+      "query": "how to run firecrawl locally",
+      "expected_sources": [
+        "contributing/self-host.md"
+      ],
+      "category": "Concept",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "contributing/self-host.md"
+    },
+    {
+      "query": "extract financial data for investment analysis",
+      "expected_sources": [
+        "use-cases/investment-finance.md"
+      ],
+      "category": "Concept",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "use-cases/investment-finance.md"
+    },
+    {
+      "query": "extract product details from e-commerce websites",
+      "expected_sources": [
+        "use-cases/product-ecommerce.md"
+      ],
+      "category": "Concept",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "use-cases/product-ecommerce.md"
+    },
+    {
+      "query": "how to monitor competitor websites for changes",
+      "expected_sources": [
+        "use-cases/competitive-intelligence.md"
+      ],
+      "category": "Concept",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "use-cases/competitive-intelligence.md"
+    },
+    {
+      "query": "migrate website content to a new platform",
+      "expected_sources": [
+        "use-cases/data-migration.md"
+      ],
+      "category": "Concept",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "use-cases/data-migration.md"
+    },
+    {
+      "query": "how to use webhooks with firecrawl",
+      "expected_sources": [
+        "webhooks/overview.md"
+      ],
+      "category": "Concept",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "webhooks/overview.md"
+    },
+    {
+      "query": "compare firecrawl cloud and self-hosted",
+      "expected_sources": [
+        "contributing/open-source-or-cloud.md"
+      ],
+      "category": "Concept",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "contributing/open-source-or-cloud.md"
+    },
+    {
+      "query": "how to debug firecrawl with an ai agent",
+      "expected_sources": [
+        "features/ask.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "features/ask.md"
+    },
+    {
+      "query": "What are Firecrawl's monitoring capabilities?",
+      "expected_sources": [
+        "features/monitoring.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "features/monitoring.md"
+    },
+    {
+      "query": "how to perform a web search with Firecrawl",
+      "expected_sources": [
+        "features/search.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "features/search.md"
+    },
+    {
+      "query": "firecrawl research index capabilities",
+      "expected_sources": [
+        "features/research.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "features/research.md"
+    },
+    {
+      "query": "find data across websites automatically",
+      "expected_sources": [
+        "features/agent.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "features/agent.md"
+    },
+    {
+      "query": "convert private file to markdown",
+      "expected_sources": [
+        "features/parse.md",
+        "api-reference/endpoint/parse.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "features/parse.md"
+    },
+    {
+      "query": "Monitor specific URLs for content changes",
+      "expected_sources": [
+        "features/monitoring-page.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "features/monitoring-page.md"
+    },
+    {
+      "query": "how to recursively crawl a website",
+      "expected_sources": [
+        "features/crawl.md"
+      ],
+      "category": "Feature",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "features/crawl.md"
+    },
+    {
+      "query": "firecrawl real-world application examples",
+      "expected_sources": [
+        "developer-guides/examples.md"
+      ],
+      "category": "Guide",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/examples.md"
+    },
+    {
+      "query": "how to add web scraping to claude ai",
+      "expected_sources": [
+        "developer-guides/mcp-setup-guides/claude-ai.md"
+      ],
+      "category": "Guide",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/mcp-setup-guides/claude-ai.md"
+    },
+    {
+      "query": "connect mcp client without api key in url",
+      "expected_sources": [
+        "developer-guides/mcp-setup-guides/oauth.md"
+      ],
+      "category": "Guide",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/mcp-setup-guides/oauth.md"
+    },
+    {
+      "query": "how to connect Firecrawl to ChatGPT",
+      "expected_sources": [
+        "developer-guides/mcp-setup-guides/chatgpt.md"
+      ],
+      "category": "Guide",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/mcp-setup-guides/chatgpt.md"
+    },
+    {
+      "query": "how to set up firecrawl in factory ai",
+      "expected_sources": [
+        "developer-guides/mcp-setup-guides/factory-ai.md"
+      ],
+      "category": "Guide",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/mcp-setup-guides/factory-ai.md"
+    },
+    {
+      "query": "how to use firecrawl with llamaindex",
+      "expected_sources": [
+        "developer-guides/llm-sdks-and-frameworks/llamaindex.md"
+      ],
+      "category": "Guide",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/llm-sdks-and-frameworks/llamaindex.md"
+    },
+    {
+      "query": "When to use Firecrawl agent vs scrape?",
+      "expected_sources": [
+        "developer-guides/usage-guides/choosing-the-data-extractor.md"
+      ],
+      "category": "Guide",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/usage-guides/choosing-the-data-extractor.md"
+    },
+    {
+      "query": "firecrawl zapier automation examples",
+      "expected_sources": [
+        "developer-guides/workflow-automation/zapier.md"
+      ],
+      "category": "Integration",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/workflow-automation/zapier.md"
+    },
+    {
+      "query": "how to use firecrawl in n8n",
+      "expected_sources": [
+        "developer-guides/workflow-automation/n8n.md"
+      ],
+      "category": "Integration",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/workflow-automation/n8n.md"
+    },
+    {
+      "query": "how to automate Firecrawl with Make",
+      "expected_sources": [
+        "developer-guides/workflow-automation/make.md"
+      ],
+      "category": "Integration",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/workflow-automation/make.md"
+    },
+    {
+      "query": "build AI assistant web scraping tutorial",
+      "expected_sources": [
+        "developer-guides/cookbooks/ai-research-assistant-cookbook.md"
+      ],
+      "category": "Cookbook",
+      "doc_type": "prose",
+      "origin": "synthetic",
+      "verified": true,
+      "_generated_from": "developer-guides/cookbooks/ai-research-assistant-cookbook.md"
+    }
+  ]
+}
