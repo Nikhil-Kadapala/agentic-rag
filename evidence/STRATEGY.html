@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retrieval Evidence Strategy — agentic-rag</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #8ab4f8;
+      --ok: #81c995;
+      --warn: #fdd663;
+      --bad: #f28b82;
+      --line: #2a2f3a;
+      --code: #1e222b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 20px; margin: 36px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    h3 { font-size: 16px; margin: 22px 0 8px; color: var(--accent); }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin: 10px 0 18px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #1c212b; color: var(--muted); font-weight: 600; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+    pre {
+      background: var(--code);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+    }
+    .pill.ok { color: var(--ok); border-color: #2f5d3a; }
+    .pill.warn { color: var(--warn); border-color: #6b5a1c; }
+    .pill.bad { color: var(--bad); border-color: #6b2f2a; }
+    .pill.info { color: var(--accent); border-color: #2a466e; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .toc li { margin: 4px 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .stat { font-size: 22px; font-weight: 700; }
+    .kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <p class="kicker">agentic-rag · Firecrawl retrieval track</p>
+  <h1>Retrieval Evidence Strategy</h1>
+  <p class="muted">
+    Review document for reconstructing TASKS.md retrieval claims (06/19–07/24) with reproducible
+    artifacts. Generation-stage evaluation is deferred until retrieval evidence is frozen.
+  </p>
+
+  <div class="panel">
+    <strong>Decisions locked for this track</strong>
+    <ul>
+      <li>Corpus: Firecrawl Markdown under <code>docs/firecrawl/</code></li>
+      <li>Claims: all retrieval claims from 06/19 through 07/24</li>
+      <li>Storage: one versioned common corpus + isolated run directories</li>
+      <li>Execution: offline BM25/grep modes + API-backed dense/hybrid when credentials exist</li>
+    </ul>
+  </div>
+
+  <h2 id="toc">Contents</h2>
+  <ol class="toc">
+    <li><a href="#evidence-standard">Evidence standard</a></li>
+    <li><a href="#layout">Directory layout</a></li>
+    <li><a href="#datasets">Dataset registry &amp; splits</a></li>
+    <li><a href="#matrix">Experiment matrix</a></li>
+    <li><a href="#claims">Claim → experiment mapping</a></li>
+    <li><a href="#runner">Runner &amp; provenance</a></li>
+    <li><a href="#reports">Reporting</a></li>
+    <li><a href="#checkpoints">Review checkpoints</a></li>
+  </ol>
+
+  <h2 id="evidence-standard">1. Evidence standard</h2>
+  <p>
+    Narrative text in <code>TASKS.md</code>, <code>TIMELAPSE.md</code>, or <code>BLOG.md</code>
+    is <em>not</em> experimental evidence. A claim is only report-grade when a run directory
+    contains all of the following:
+  </p>
+  <ul>
+    <li><code>run_manifest.json</code> — resolved config, dataset/split IDs, corpus snapshot ID, git commit, timestamps</li>
+    <li>Index metadata (or explicit note that the mode is index-free, e.g. grep)</li>
+    <li>Per-query results with ranks, retrieved sources, hit flags, reciprocal rank</li>
+    <li>Aggregate metrics: Hit@1 / Hit@3 / Hit@5 / MRR@5, plus category and doc_type breakdowns</li>
+    <li>Human-readable report linking the claim ID to the run ID</li>
+  </ul>
+  <p>Every claim is classified as one of:</p>
+  <p>
+    <span class="pill ok">reproduced</span>
+    <span class="pill warn">partially reproduced</span>
+    <span class="pill bad">not reproduced</span>
+  </p>
+
+  <h2 id="layout">2. Directory layout</h2>
+  <p>One immutable source corpus; many indexes and runs that share it.</p>
+  <pre>evidence/
+  STRATEGY.html                 # this document
+  README.md
+  corpus/snapshots/&lt;id&gt;/
+    snapshot_manifest.json      # path → sha256, size, lines
+  datasets/
+    registry.json               # catalog of datasets + splits
+    cases/
+      harness_74.jsonl
+      firecrawl_184.jsonl
+      unified_index.json        # stable query IDs across sets
+    splits/
+      anchor_12.json
+      harness_74.json
+      firecrawl_184.json
+  runs/&lt;run_id&gt;/
+    run_manifest.json
+    config.resolved.json
+    index/                      # per-run index (or symlink metadata)
+    results.per_query.jsonl
+    metrics.json
+    report.md
+  reports/
+    retrieval_evidence.html     # claim reconciliation dashboard
+</pre>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="kicker">Shared</div>
+      <div class="stat">1</div>
+      <p class="muted">Corpus snapshot + evaluation registry</p>
+    </div>
+    <div class="panel">
+      <div class="kicker">Isolated</div>
+      <div class="stat">N</div>
+      <p class="muted">Indexes, results, and reports per combination</p>
+    </div>
+  </div>
+
+  <h2 id="datasets">3. Dataset registry &amp; splits</h2>
+  <p>
+    Two existing sets are reconciled, not silently mixed:
+  </p>
+  <table>
+    <thead>
+      <tr><th>Dataset</th><th>Cases</th><th>Role</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>harness_74</code></td>
+        <td>74</td>
+        <td>Primary retrieval harness</td>
+        <td>12 anchor + 62 synthetic; used by <code>eval_harness.py</code></td>
+      </tr>
+      <tr>
+        <td><code>firecrawl_184</code></td>
+        <td>184</td>
+        <td>Supplemental grounding set</td>
+        <td>169 source-coverage + 15 multi-source; paths relative to <code>docs/</code></td>
+      </tr>
+      <tr>
+        <td><code>anchor_12</code></td>
+        <td>12</td>
+        <td>Report-style historical subset</td>
+        <td>Matches the 12-query numbers cited in TIMELAPSE / BLOG</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Path normalization: harness sources are relative to <code>docs/firecrawl/</code>;
+    firecrawl_184 sources strip a leading <code>firecrawl/</code> when scoring against
+    the same snapshot. Stable IDs are assigned as <code>{dataset}:{ordinal:04d}</code>.
+  </p>
+
+  <h2 id="matrix">4. Experiment matrix</h2>
+  <h3>Chunking variants</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Method</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>fixed_lines</code></td><td>Fixed line windows (100 lines, 20-line overlap)</td><td>Naive baseline from early reports</td></tr>
+      <tr><td><code>header_aware</code></td><td>Markdown header chunking without size split</td><td>07/03 claim core</td></tr>
+      <tr><td><code>header_aware_split</code></td><td>Current MarkdownChunker + oversized sliding windows</td><td>Production default</td></tr>
+      <tr><td><code>document</code></td><td>One chunk per file (no section chunking)</td><td>07/24 no-chunking control</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Retrieval modes</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Method</th><th>Offline?</th></tr></thead>
+    <tbody>
+      <tr><td><code>grep</code></td><td>Keyword hit windows (index-free)</td><td>Yes</td></tr>
+      <tr><td><code>bm25</code></td><td>Sparse lexical over chunk index</td><td>Yes (dummy embeddings OK)</td></tr>
+      <tr><td><code>dense</code></td><td>Gemini embedding cosine</td><td>No — needs API + real embeddings</td></tr>
+      <tr><td><code>hybrid_rrf</code></td><td>BM25 + dense fused with RRF (k=60)</td><td>No</td></tr>
+      <tr><td><code>hybrid_score</code></td><td>Normalized score fusion (α=0.5)</td><td>No</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Reranker</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td><code>off</code></td><td>Identity — retrieve top_k directly</td></tr>
+      <tr><td><code>flashrank</code></td><td>Over-fetch retrieve_k=20, FlashRank MiniLM, keep top_k=5</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Phased execution order</h3>
+  <ol>
+    <li>Snapshot corpus + build registry/splits</li>
+    <li>Offline matrix: all chunkers × {grep, bm25} × {off} on <code>anchor_12</code> and <code>harness_74</code></li>
+    <li>API matrix: header_aware_split × {dense, hybrid_rrf, hybrid_score} × {off, flashrank}</li>
+    <li>No-chunking comparison: <code>document</code> vs <code>header_aware_split</code> on identical splits</li>
+    <li>Freeze report-grade runs; generate claim reconciliation HTML</li>
+  </ol>
+
+  <h2 id="claims">5. Claim → experiment mapping</h2>
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Claim</th><th>Required runs</th><th>Success criteria</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>06/19</td>
+        <td>CLI RAG retrieval accuracy measured</td>
+        <td>Any indexed bm25/dense/hybrid on harness set</td>
+        <td>Per-query + aggregate Hit@K/MRR artifacts exist</td>
+      </tr>
+      <tr>
+        <td>06/19</td>
+        <td>Faithfulness measured</td>
+        <td>—</td>
+        <td><span class="pill bad">deferred</span> generation stage</td>
+      </tr>
+      <tr>
+        <td>06/26</td>
+        <td>Fixed vs semantic/header chunking</td>
+        <td><code>fixed_lines</code> vs <code>header_aware*</code> × bm25 (+ dense when API)</td>
+        <td>Side-by-side metrics on same split</td>
+      </tr>
+      <tr>
+        <td>07/03</td>
+        <td>Header-aware boost (HR@1 ~33→66.67)</td>
+        <td>fixed vs header on <code>anchor_12</code></td>
+        <td>Reproduce directionality; exact % may differ with corpus drift</td>
+      </tr>
+      <tr>
+        <td>07/10</td>
+        <td>BM25 / dense / hybrid + reranker</td>
+        <td>All modes × off/flashrank on harness_74</td>
+        <td>Mode comparison + rerank delta tables</td>
+      </tr>
+      <tr>
+        <td>07/10</td>
+        <td>“75 golden examples”</td>
+        <td>harness_74 (+ note)</td>
+        <td><span class="pill warn">74 cases</span> documented as the actual set</td>
+      </tr>
+      <tr>
+        <td>07/17–07/24</td>
+        <td>OKF / YAML frontmatter / no-chunking</td>
+        <td><code>document</code> vs <code>header_aware_split</code></td>
+        <td>No-chunking control only; OKF itself remains unsupported unless later added</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="runner">6. Runner &amp; provenance</h2>
+  <p>CLI surface (implemented under <code>python -m agentic_rag evidence …</code>):</p>
+  <pre># Create immutable corpus snapshot
+python -m agentic_rag evidence snapshot --corpus docs/firecrawl
+
+# Build / refresh dataset registry + splits
+python -m agentic_rag evidence registry
+
+# Run one combination (offline-safe example)
+python -m agentic_rag evidence run \
+  --chunker fixed_lines --mode bm25 --reranker off \
+  --split anchor_12 --grade report
+
+# Run the planned offline matrix
+python -m agentic_rag evidence matrix --profile offline --grade report
+
+# Build claim reconciliation report
+python -m agentic_rag evidence report
+</pre>
+  <p>
+    Report-grade runs refuse to overwrite an existing <code>runs/&lt;id&gt;/</code>.
+    Diagnostic runs write under a <code>diag-</code> prefix and may be replaced.
+  </p>
+
+  <h2 id="reports">7. Reporting</h2>
+  <ul>
+    <li>Per-run <code>report.md</code> — metrics table + query ranks</li>
+    <li><code>evidence/reports/retrieval_evidence.html</code> — claim status dashboard linking claim → run → metrics</li>
+    <li>Limitations section explicitly lists unsupported historical work (OKF compiler, LlamaParse, etc.)</li>
+  </ul>
+
+  <h2 id="checkpoints">8. Review checkpoints</h2>
+  <ol>
+    <li><strong>Now:</strong> approve this strategy (layout, matrix, claim mapping)</li>
+    <li>Approve corpus snapshot + registry before expensive embedding rebuilds</li>
+    <li>Review first offline baseline report before dense/rerank expansion</li>
+    <li>Freeze report-grade artifacts; only then start generation-stage evals</li>
+  </ol>
+
+  <div class="panel">
+    <strong>Out of scope for this retrieval track</strong>
+    <ul>
+      <li>Generation / faithfulness / LLM-as-a-Judge</li>
+      <li>OKF bundles, OpenWiki, DeepWiki, PDF/DOCX compilers</li>
+      <li>MMDocIR multimodal ingestion</li>
+      <li>UI work</li>
+    </ul>
+  </div>
+
+  <p class="muted" style="margin-top: 40px;">
+    Source of truth for implementation: <code>src/agentic_rag/evidence/</code> ·
+    Artifacts: <code>evidence/</code> · Plan date context: 2026-08-06
+  </p>
+</main>
+</body>
+</html>

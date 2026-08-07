@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Right Section Beats the Right File — agentic-rag</title>
+  <meta name="description" content="Measured comparison: header-aware vs fixed-length chunking for docs RAG. Why section retrieval beats file hit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0e141b;
+      --ink-soft: #2a3544;
+      --muted: #5c6b7a;
+      --paper: #e6ebf0;
+      --sheet: #f5f7fa;
+      --line: #c5d0d8;
+      --teal: #0f766e;
+      --teal-deep: #115e59;
+      --amber: #b45309;
+      --coral: #be123c;
+      --ok: #047857;
+      --rule: #94a3b8;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --serif: "Source Serif 4", Georgia, serif;
+      --display: "Syne", system-ui, sans-serif;
+      --measure: 42rem;
+      --wide: 58rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 100% -10%, rgba(15, 118, 110, 0.08), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 0% 30%, rgba(180, 83, 9, 0.05), transparent 45%),
+        linear-gradient(180deg, #dfe5eb 0%, var(--paper) 28%, var(--paper) 100%);
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.65;
+      font-optical-sizing: auto;
+    }
+
+    .shell { max-width: var(--wide); margin: 0 auto; padding: 0 1.25rem 5rem; }
+    .prose { max-width: var(--measure); }
+
+    a { color: var(--teal-deep); text-underline-offset: 3px; }
+    a:hover { color: var(--teal); }
+
+    .hero {
+      position: relative;
+      margin: 0 -1.25rem;
+      padding: 2.5rem 1.25rem 0;
+      overflow: hidden;
+      min-height: min(88vh, 720px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(14, 20, 27, 0.15) 0%, rgba(14, 20, 27, 0.72) 55%, rgba(14, 20, 27, 0.92) 100%),
+        url("blog-assets/blog-chunking-compare.png") center 28% / cover no-repeat;
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--wide);
+      margin: 0 auto;
+      width: 100%;
+      padding-bottom: 2.75rem;
+      color: #f8fafc;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #99f6e4;
+      margin: 0 0 1rem;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.4rem, 6vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin: 0 0 1rem;
+      max-width: 14ch;
+      text-wrap: balance;
+    }
+    .hero-lede {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      max-width: 36rem;
+      color: #cbd5e1;
+      margin: 0 0 1.5rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .hero-meta span::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 0.55rem;
+      background: #2dd4bf;
+      vertical-align: 1px;
+    }
+
+    .toc {
+      margin: 2.5rem 0 3rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      max-width: var(--measure);
+    }
+    .toc h2 {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+      border: 0;
+      padding: 0;
+    }
+    .toc ol { margin: 0; padding: 0; list-style: none; }
+    @media (min-width: 640px) {
+      .toc ol { columns: 2; column-gap: 2rem; }
+    }
+    .toc li { break-inside: avoid; margin: 0 0 0.45rem; font-size: 0.95rem; }
+    .toc a { color: var(--ink-soft); text-decoration: none; }
+    .toc a:hover { color: var(--teal); text-decoration: underline; }
+    .toc .n {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-right: 0.45rem;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(1.55rem, 3vw, 1.95rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 3.25rem 0 1rem;
+      padding-top: 0.5rem;
+      max-width: var(--measure);
+    }
+    h2 .rule {
+      display: block;
+      width: 3rem;
+      height: 3px;
+      background: var(--teal);
+      margin-bottom: 0.85rem;
+      transform-origin: left;
+      animation: grow 0.6s ease-out both;
+    }
+    @keyframes grow {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 2rem 0 0.75rem;
+      color: var(--ink-soft);
+      max-width: var(--measure);
+    }
+    p { margin: 0 0 1.15rem; max-width: var(--measure); color: var(--ink-soft); }
+    .lead { font-size: 1.22rem; color: var(--ink); }
+    strong { color: var(--ink); font-weight: 700; }
+    ul, ol { max-width: var(--measure); color: var(--ink-soft); margin: 0 0 1.25rem; padding-left: 1.35rem; }
+    li { margin: 0.35rem 0; }
+    blockquote {
+      margin: 1.5rem 0;
+      padding: 1rem 0 1rem 1.25rem;
+      border-left: 3px solid var(--teal);
+      max-width: var(--measure);
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+    blockquote p { margin: 0; color: var(--ink); }
+
+    figure { margin: 2rem 0 2.5rem; max-width: 100%; }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    figcaption {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      max-width: 40rem;
+    }
+    .figure-wide { max-width: var(--wide); }
+
+    .diagram {
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 1.25rem 1rem 1rem;
+      margin: 1.75rem 0 2.25rem;
+      overflow-x: auto;
+    }
+    .diagram-title {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+    .diagram svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+    .diagram-note {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin: 0.85rem 0 0;
+      max-width: 40rem;
+    }
+
+    .metrics {
+      display: grid;
+      gap: 1.25rem;
+      margin: 1.5rem 0 2rem;
+      max-width: var(--wide);
+    }
+    @media (min-width: 720px) {
+      .metrics { grid-template-columns: 1fr 1fr; }
+    }
+    .metric {
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      padding: 1rem 1.1rem 1.15rem;
+    }
+    .metric h4 {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+      font-weight: 500;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr 3.2rem;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.4rem 0;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+    .bar-track {
+      height: 10px;
+      background: #dbe3ea;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--teal);
+      transform-origin: left;
+      animation: fillBar 0.9s ease-out both;
+    }
+    .bar-fill.warn { background: var(--amber); }
+    .bar-fill.bad { background: var(--coral); }
+    .bar-fill.muted { background: var(--rule); }
+    @keyframes fillBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .bar-val { text-align: right; color: var(--ink); font-weight: 500; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 2rem;
+      max-width: var(--wide);
+      border: 1px solid var(--line);
+      background: var(--sheet);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+    th, td {
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th {
+      background: #e8eef3;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+    }
+    tr:last-child td { border-bottom: 0; }
+    td.num { font-variant-numeric: tabular-nums; }
+    tr.best td { background: rgba(15, 118, 110, 0.08); }
+    .hl { color: var(--ok); font-weight: 600; }
+
+    .callout {
+      max-width: var(--measure);
+      margin: 1.75rem 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--amber);
+      background: rgba(180, 83, 9, 0.06);
+    }
+    .callout.teal {
+      border-left-color: var(--teal);
+      background: rgba(15, 118, 110, 0.06);
+    }
+    .callout .label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 0.4rem;
+    }
+    .callout.teal .label { color: var(--teal-deep); }
+    .callout p { margin: 0; font-size: 1rem; }
+
+    .compare {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+      max-width: var(--wide);
+    }
+    @media (min-width: 700px) {
+      .compare { grid-template-columns: 1fr 1fr; }
+    }
+    .compare-pane {
+      border: 1px solid var(--line);
+      background: var(--sheet);
+      padding: 1.1rem 1.15rem 1.2rem;
+    }
+    .compare-pane h4 {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .compare-pane .tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+    .compare-pane p { font-size: 0.98rem; margin: 0; max-width: none; }
+    .compare-pane.good { border-top: 3px solid var(--teal); }
+    .compare-pane.bad { border-top: 3px solid var(--coral); }
+
+    .caveats {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1.25rem 0 2rem;
+      max-width: var(--wide);
+    }
+    .caveat {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      background: var(--sheet);
+      border: 1px solid var(--line);
+    }
+    .caveat strong {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .caveat p { margin: 0; max-width: none; font-size: 0.95rem; }
+    .mark {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--amber);
+      padding-top: 0.2rem;
+    }
+
+    .takeaway {
+      margin: 3rem 0 2rem;
+      padding: 2rem 1.5rem;
+      background: var(--ink);
+      color: #e2e8f0;
+      max-width: var(--wide);
+    }
+    .takeaway h2 { color: #f8fafc; margin-top: 0; max-width: none; }
+    .takeaway .rule { background: #2dd4bf; }
+    .takeaway p {
+      color: #cbd5e1;
+      max-width: 38rem;
+      font-size: 1.15rem;
+    }
+    .takeaway .punch {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+      margin: 1.25rem 0 0;
+      max-width: 28rem;
+      line-height: 1.25;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      max-width: var(--measure);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: #e2e8f0;
+      padding: 0.1em 0.35em;
+      border-radius: 2px;
+    }
+    pre {
+      max-width: var(--wide);
+      background: var(--ink);
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      border-radius: 2px;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <article class="shell">
+    <header class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Docs search · Chunking measured</p>
+        <h1>The Right Section Beats the Right File</h1>
+        <p class="hero-lede">
+          I was scoring my docs search by whether it found the right file. That metric lied.
+          Once I labeled the actual sections that answer each question, cutting docs at
+          markdown headings clearly beat cutting them into fixed-length windows.
+        </p>
+        <div class="hero-meta">
+          <span>~7 min read</span>
+          <span>18 hand-labeled questions · embedding search · no reranker</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#setup"><span class="n">01</span>Setup</a></li>
+        <li><a href="#need"><span class="n">02</span>A query that should return eight lines</a></li>
+        <li><a href="#cut"><span class="n">03</span>Two ways to cut docs</a></li>
+        <li><a href="#trap"><span class="n">04</span>The file-hit trap</a></li>
+        <li><a href="#measure"><span class="n">05</span>Scoring sections</a></li>
+        <li><a href="#why"><span class="n">06</span>What I’d ship</a></li>
+        <li><a href="#caveats"><span class="n">07</span>Limits</a></li>
+      </ol>
+    </nav>
+
+    <p class="lead prose">
+      Nobody opens docs asking for a file. They ask for an answer, and that answer usually
+      lives under a heading.
+    </p>
+    <p>
+      Most retrieval evals still ignore that. They score a <strong>file hit</strong>: did
+      anything from <code>features/scrape.md</code> show up in the top results? By that bar,
+      a 100-line window that grazes the right page and a tight section that <em>is</em> the
+      answer look the same. Coarser chunks can even “win” on vague questions while handing
+      the model a noisier bag of prose.
+    </p>
+    <p>
+      On Firecrawl’s docs, header-aware chunking wins — but only if you score the passage,
+      not the filename.
+    </p>
+
+    <h2 id="setup"><span class="rule" aria-hidden="true"></span>Setup</h2>
+    <p>
+      I’m building a docs Q&amp;A system over <strong>Firecrawl’s public documentation</strong>
+      (a web-scraping API). The pages are long, technical, and full of real markdown headings —
+      a fair place to test whether chunking should follow those headings or ignore them.
+    </p>
+    <p>
+      In retrieval-augmented generation (RAG), you split docs into <strong>chunks</strong>,
+      embed or index them, search for the query, then generate an answer from what came back.
+      The chunker decides what “a result” even is.
+    </p>
+    <p>
+      For the comparison below, I held everything else fixed: same docs snapshot, same
+      embedding model (“dense” = embedding search), no reranker. Only the cut strategy changed.
+      Keyword search (BM25) got a control run with the same ordering.
+    </p>
+
+    <h2 id="need"><span class="rule" aria-hidden="true"></span>A query that should return eight lines</h2>
+    <p>
+      Take: <em>“What timing and cache scrape options are documented in the advanced scraping guide?”</em>
+    </p>
+    <p>
+      A useful system returns the short <strong>Timing and cache</strong> section. An
+      okay-looking system returns <em>something about caching</em> from a long scrape page.
+      A file-level metric may call both a hit. Only one is text you’d paste into Slack.
+    </p>
+
+    <blockquote>
+      <p>
+        Success = the passage you’d paste into Slack. Not the whole file. Not a nearby
+        window that shares a topic word.
+      </p>
+    </blockquote>
+
+    <div class="diagram reveal" role="img" aria-label="Pipeline from query to section answer">
+      <p class="diagram-title">Where the pipeline goes wrong if you score filenames</p>
+      <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#5c6b7a"/>
+          </marker>
+        </defs>
+        <rect x="8" y="48" width="110" height="64" fill="#f5f7fa" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="63" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0e141b">Query</text>
+        <text x="63" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5c6b7a">user intent</text>
+        <line x1="118" y1="80" x2="148" y2="80" stroke="#5c6b7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="152" y="48" width="130" height="64" fill="#f5f7fa" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="217" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0e141b">Chunker</text>
+        <text x="217" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5c6b7a">defines “a result”</text>
+        <line x1="282" y1="80" x2="312" y2="80" stroke="#5c6b7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="316" y="48" width="130" height="64" fill="#f5f7fa" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="381" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0e141b">Retrieve</text>
+        <text x="381" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5c6b7a">embed / keyword</text>
+        <line x1="446" y1="80" x2="476" y2="80" stroke="#5c6b7a" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="480" y="36" width="112" height="48" fill="#fff" stroke="#be123c" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="536" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#be123c">Right file?</text>
+        <text x="536" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#5c6b7a">incomplete</text>
+        <rect x="480" y="96" width="112" height="48" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+        <text x="536" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0f766e">Right section?</text>
+        <text x="536" y="132" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#115e59">Slack-paste bar</text>
+        <line x1="536" y1="80" x2="536" y2="96" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="592" y1="120" x2="622" y2="120" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="626" y="96" width="86" height="48" fill="#0f766e"/>
+        <text x="669" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#f8fafc">Answer</text>
+        <text x="669" y="132" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#99f6e4">passage</text>
+      </svg>
+      <p class="diagram-note">If the cut unit is wrong, every later stage inherits the error — even when the filename looks right.</p>
+    </div>
+
+    <h2 id="cut"><span class="rule" aria-hidden="true"></span>Two ways to cut the same docs</h2>
+    <div class="compare">
+      <div class="compare-pane bad">
+        <div class="tag">Uniform length</div>
+        <h4>Fixed windows</h4>
+        <p>
+          Slide an N-line window (often with overlap) across every file. Simple. Ignores
+          the structure authors already wrote — and can cut tables mid-row or merge
+          unrelated topics into one embedding.
+        </p>
+      </div>
+      <div class="compare-pane good">
+        <div class="tag">Document structure</div>
+        <h4>Header-aware</h4>
+        <p>
+          Treat markdown headings as boundaries. <code>## PII redaction</code> becomes a
+          chunk. One topic, one vector, one unit the retriever can rank.
+        </p>
+      </div>
+    </div>
+
+    <figure class="figure-wide reveal">
+      <img src="blog-assets/blog-chunking-compare.png" alt="Side-by-side: fixed windows cut through topics; header-aware cuts at section headings" width="1600" height="900" />
+      <figcaption>
+        Fig. 1 — Same document, two cut strategies. Fixed windows optimize for length;
+        header-aware follows author-declared section boundaries.
+      </figcaption>
+    </figure>
+
+    <div class="diagram reveal" role="img" aria-label="Document cut comparison schematic">
+      <p class="diagram-title">Cuts on one page</p>
+      <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg">
+        <text x="160" y="22" text-anchor="middle" font-family="Syne, sans-serif" font-size="14" font-weight="700" fill="#be123c">Fixed windows</text>
+        <rect x="40" y="36" width="240" height="220" fill="#fff" stroke="#94a3b8"/>
+        <rect x="40" y="36" width="240" height="55" fill="#e2e8f0" stroke="#94a3b8"/>
+        <rect x="40" y="91" width="240" height="55" fill="#cbd5e1" stroke="#94a3b8"/>
+        <rect x="40" y="146" width="240" height="55" fill="#e2e8f0" stroke="#94a3b8"/>
+        <rect x="40" y="201" width="240" height="55" fill="#cbd5e1" stroke="#94a3b8"/>
+        <rect x="48" y="70" width="100" height="14" rx="2" fill="#fca5a5" opacity="0.85"/>
+        <rect x="48" y="84" width="100" height="14" rx="2" fill="#fca5a5" opacity="0.85"/>
+        <text x="160" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5c6b7a">equal bands · topics bleed</text>
+
+        <text x="560" y="22" text-anchor="middle" font-family="Syne, sans-serif" font-size="14" font-weight="700" fill="#0f766e">Header-aware</text>
+        <rect x="440" y="36" width="240" height="220" fill="#fff" stroke="#94a3b8"/>
+        <rect x="440" y="36" width="240" height="48" fill="#ccfbf1" stroke="#0f766e"/>
+        <text x="560" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#115e59">## Basic scraping</text>
+        <rect x="440" y="84" width="240" height="42" fill="#fef3c7" stroke="#b45309"/>
+        <text x="560" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#92400e">## Scraping PDFs</text>
+        <rect x="440" y="126" width="240" height="70" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="560" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1e3a8a">## Scrape options</text>
+        <rect x="440" y="196" width="240" height="60" fill="#fce7f3" stroke="#be123c"/>
+        <text x="560" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9f1239">## Timing and cache</text>
+        <text x="560" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5c6b7a">one heading · one chunk</text>
+      </svg>
+    </div>
+
+    <p>Under embedding search, the chunks that came back looked very different:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Chunker</th>
+            <th>Typical retrieved chunk</th>
+            <th>Optimizes for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="best">
+            <td>header-aware</td>
+            <td class="num">~15 lines</td>
+            <td>Document structure</td>
+          </tr>
+          <tr>
+            <td>fixed lines</td>
+            <td class="num">~91 lines</td>
+            <td>Uniform length</td>
+          </tr>
+          <tr>
+            <td>whole document</td>
+            <td class="num">~665 lines</td>
+            <td>File discovery</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="trap"><span class="rule" aria-hidden="true"></span>The file-hit trap I fell into</h2>
+    <p>
+      Here’s the trap. On an earlier set of <strong>12 questions</strong>, I only checked
+      whether the #1 result came from the one filename I’d labeled as “correct” — even when
+      other pages also answered the question. By that score, fixed-length windows looked better:
+    </p>
+
+    <div class="metrics reveal">
+      <div class="metric">
+        <h4>Top result from the “official” file? (12 queries)</h4>
+        <div class="bar-row">
+          <span>fixed_lines</span>
+          <div class="bar-track"><div class="bar-fill warn" style="width:91.7%"></div></div>
+          <span class="bar-val">91.7%</span>
+        </div>
+        <div class="bar-row">
+          <span>header_aware</span>
+          <div class="bar-track"><div class="bar-fill muted" style="width:66.7%"></div></div>
+          <span class="bar-val">66.7%</span>
+        </div>
+      </div>
+      <div class="metric">
+        <h4>Any useful page in top 5?</h4>
+        <div class="bar-row">
+          <span>fixed_lines</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="bar-val">100%</span>
+        </div>
+        <div class="bar-row">
+          <span>header_aware</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="bar-val">100%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p>
+        Header-aware wasn’t failing to find answers. It was finding other valid pages
+        (framework quickstarts that also show how to scrape) while my scorecard demanded
+        one preferred filename. Don’t pick a chunker with file hit alone.
+      </p>
+    </div>
+
+    <h2 id="measure"><span class="rule" aria-hidden="true"></span>So I scored sections instead</h2>
+    <p>
+      That 12-query story made header-aware look worse on filenames. So I built a
+      <strong>second</strong> eval: <strong>18 questions</strong> where the right answer is a
+      specific section — e.g. the Timing and cache block in the advanced scraping guide —
+      and I marked the exact line ranges. Same docs snapshot, same embedding model, no
+      reranker. Only the cut strategy changed.
+    </p>
+    <p>I scored each run against three ideas (the Slack-paste bar in metric form):</p>
+    <ul>
+      <li><strong>Section hit</strong> — did any top result overlap the labeled lines?</li>
+      <li><strong>Missed the gold span</strong> — returned something related (often nearby
+        cache/scrape prose) that does <em>not</em> overlap those lines.</li>
+      <li><strong>Overlap score (IoU)</strong> — from 0 to 1: how much the gold section and
+        the retrieved chunk cover the same lines. Exact match on L181–188 → 1.0.</li>
+    </ul>
+
+    <div class="diagram reveal" role="img" aria-label="Span evaluation metrics">
+      <p class="diagram-title">What “Slack-paste quality” looks like in numbers</p>
+      <svg viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="30" width="150" height="90" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="91" y="68" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="#0f766e">Section hit</text>
+        <text x="91" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5c6b7a">overlaps gold lines</text>
+        <rect x="186" y="30" width="150" height="90" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+        <text x="261" y="68" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="#be123c">Missed gold</text>
+        <text x="261" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5c6b7a">related, wrong place</text>
+        <rect x="356" y="30" width="150" height="90" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+        <text x="431" y="68" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="#b45309">Overlap (IoU)</text>
+        <text x="431" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5c6b7a">0–1 line coverage</text>
+        <rect x="526" y="30" width="150" height="90" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+        <text x="601" y="68" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="#334155">Chunk size</text>
+        <text x="601" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5c6b7a">noise to the model</text>
+      </svg>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Chunker</th>
+            <th>File hit</th>
+            <th>Section hit</th>
+            <th>Missed gold</th>
+            <th>Mean IoU</th>
+            <th>Mean lines</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="best">
+            <td>header_aware</td>
+            <td class="num">100%</td>
+            <td class="num hl">100%</td>
+            <td class="num hl">0%</td>
+            <td class="num hl">0.85</td>
+            <td class="num">14.5</td>
+          </tr>
+          <tr>
+            <td>fixed_lines</td>
+            <td class="num">100%</td>
+            <td class="num">94.4%</td>
+            <td class="num">5.6%</td>
+            <td class="num">0.36</td>
+            <td class="num">91.4</td>
+          </tr>
+          <tr>
+            <td>document</td>
+            <td class="num">77.8%</td>
+            <td class="num">72.2%</td>
+            <td class="num">5.6%</td>
+            <td class="num">0.06</td>
+            <td class="num">665</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout teal">
+      <p>
+        <strong>n = 18</strong>, hand-picked section-sensitive questions on a few long pages.
+        This is a decision aid for this corpus — not a leaderboard.
+      </p>
+    </div>
+
+    <div class="metrics reveal">
+      <div class="metric">
+        <h4>Mean overlap with gold section (embedding search)</h4>
+        <div class="bar-row">
+          <span>header</span>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+          <span class="bar-val">0.85</span>
+        </div>
+        <div class="bar-row">
+          <span>fixed</span>
+          <div class="bar-track"><div class="bar-fill warn" style="width:36%"></div></div>
+          <span class="bar-val">0.36</span>
+        </div>
+        <div class="bar-row">
+          <span>document</span>
+          <div class="bar-track"><div class="bar-fill bad" style="width:6%"></div></div>
+          <span class="bar-val">0.06</span>
+        </div>
+      </div>
+      <div class="metric">
+        <h4>Missed the gold span</h4>
+        <div class="bar-row">
+          <span>header</span>
+          <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+          <span class="bar-val">0%</span>
+        </div>
+        <div class="bar-row">
+          <span>fixed</span>
+          <div class="bar-track"><div class="bar-fill bad" style="width:5.6%"></div></div>
+          <span class="bar-val">5.6%</span>
+        </div>
+        <div class="bar-row">
+          <span>document</span>
+          <div class="bar-track"><div class="bar-fill bad" style="width:5.6%"></div></div>
+          <span class="bar-val">5.6%</span>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      File hit for fixed and header was already saturated on this set. The gap is passage
+      quality: header-aware lands on the section; fixed often lands nearby; whole-document
+      chunks “hit” only because the entire file overlaps the span (overlap score collapses).
+      Keyword search showed the same ordering.
+    </p>
+
+    <h3>The miss that sold me</h3>
+    <p>Query: timing and cache options in the advanced guide.</p>
+
+    <figure class="figure-wide reveal">
+      <img src="blog-assets/blog-wrong-section.png" alt="Gold Timing and cache section versus wrong nearby cache prose retrieval" width="1600" height="900" />
+      <figcaption>
+        Fig. 2 — Fixed found the topic neighborhood on another page. Header found the eight
+        lines you’d paste. Section scoring isn’t confused by a shared word like “cache.”
+      </figcaption>
+    </figure>
+
+    <div class="compare">
+      <div class="compare-pane good">
+        <div class="tag">Header-aware · overlap 1.0</div>
+        <h4>Exact section</h4>
+        <p><code>advanced-scraping-guide.md</code> L181–188 — Timing and cache.</p>
+      </div>
+      <div class="compare-pane bad">
+        <div class="tag">Fixed lines · overlap 0</div>
+        <h4>Missed the gold span</h4>
+        <p>Nearby cache prose in <code>features/scrape.md</code> — related topic, wrong place.</p>
+      </div>
+    </div>
+
+    <h2 id="why"><span class="rule" aria-hidden="true"></span>What I’d ship</h2>
+    <p>
+      Docs are written in headings, so chunks should be too. When header-aware hits, the
+      text is about 2.4× closer to the labeled section than a fixed window. On this set it
+      never missed the gold span under embedding search, and it returned ~15 lines instead
+      of ~91 — less noise for the model, clearer citations, fewer tokens.
+    </p>
+    <p>
+      I’d rather ship a system that returns the eight-line Timing and cache section than one
+      that proudly finds <code>scrape.md</code> and dumps ninety lines of nearby prose.
+    </p>
+
+    <div class="callout teal">
+      <p>
+        Prefer heading cuts when answers live under markdown headings and you care which
+        part of a long page comes back. Fixed windows still fit heading-poor text or jobs
+        that only need file discovery.
+      </p>
+    </div>
+
+    <h2 id="caveats"><span class="rule" aria-hidden="true"></span>Limits</h2>
+    <div class="caveats">
+      <div class="caveat">
+        <span class="mark">01</span>
+        <div>
+          <strong>Section-hit gap is real but modest</strong>
+          <p>Embedding search was 100% vs 94%. The bigger edges are overlap, missed-gold rate, and chunk size.</p>
+        </div>
+      </div>
+      <div class="caveat">
+        <span class="mark">02</span>
+        <div>
+          <strong>Overlap can favor fixed on huge labeled spans</strong>
+          <p>A 100-line window can cover more of a 130-line section than a tight header chunk.</p>
+        </div>
+      </div>
+      <div class="caveat">
+        <span class="mark">03</span>
+        <div>
+          <strong>Small set</strong>
+          <p>Eighteen questions on a few long pages. Enough to pick a chunker for this corpus — not enough to generalize to every docs site.</p>
+        </div>
+      </div>
+      <div class="caveat">
+        <span class="mark">04</span>
+        <div>
+          <strong>Headings have to be good</strong>
+          <p>Flat docs starve header-aware. Oversized sections may still need a size-cap split.</p>
+        </div>
+      </div>
+      <div class="caveat">
+        <span class="mark">05</span>
+        <div>
+          <strong>This is retrieval, not generation</strong>
+          <p>Better sections in the top results. Whether the final written answer stays faithful is a later measurement.</p>
+        </div>
+      </div>
+      <div class="caveat">
+        <span class="mark">06</span>
+        <div>
+          <strong>File hit still flatters coarse chunks</strong>
+          <p>Use it as a discovery signal — not as the chunker scorecard.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="takeaway">
+      <h2><span class="rule" aria-hidden="true"></span>Takeaway</h2>
+      <p>
+        Chunking decides what “a result” <em>is</em>. Fixed windows optimize for length.
+        Header-aware optimizes for the structure authors already declared.
+      </p>
+      <p>
+        If your users want answers, score sections — not just files. On this headed
+        technical corpus, that measurement picks header-aware: tighter passages, fewer
+        near-misses, context small enough to use.
+      </p>
+      <p class="punch">Finding the right file is easy. Finding the eight lines you’d paste into Slack is the actual job.</p>
+    </section>
+
+    <h3>If you want to reproduce</h3>
+    <p>
+      The eval harness and gold spans live in the open
+      <a href="https://github.com/Nikhil-Kadapala/agentic-rag">agentic-rag</a> repo. Profile name: <code>span_dense</code>.
+    </p>
+    <pre><code>source src/agentic_rag/.env
+python -m agentic_rag evidence matrix --profile span_dense --force</code></pre>
+
+    <footer>
+      Built while measuring chunking on Firecrawl docs.
+      Earlier notes on how I chunk markdown:
+      <a href="../../BLOG.md">Part 1</a>.
+      Raw tables: <a href="span_passage.md">span_passage.md</a>.
+    </footer>
+  </article>
+
+  <script>
+    const els = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      );
+      els.forEach((el) => io.observe(el));
+    } else {
+      els.forEach((el) => el.classList.add("in"));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "mode": "bm25",
+  "n_queries": 12,
+  "hit_rate_at_1": 0.5,
+  "hit_rate_at_3": 0.6666666666666666,
+  "hit_rate_at_5": 0.75,
+  "mrr_at_5": 0.5861111111111111,
+  "graded_query_count": 12,
+  "answerable_at_5": 0.75,
+  "ndcg_at_5": 0.4966964241744634,
+  "map_at_5": 0.4477777777777778
+}

@@ -1,0 +1,15 @@
+{
+  "mode": "bm25",
+  "n_queries": 18,
+  "eval_kind": "span",
+  "file_hit_rate": 0.9444444444444444,
+  "span_hit_rate": 0.8333333333333334,
+  "wrong_section_rate": 0.1111111111111111,
+  "mean_best_iou": 0.6657232684239436,
+  "span_mrr": 0.6962962962962963,
+  "mean_chunk_lines": 20.12222222222222,
+  "hit_rate_at_1": null,
+  "hit_rate_at_3": null,
+  "hit_rate_at_5": null,
+  "mrr_at_5": null
+}

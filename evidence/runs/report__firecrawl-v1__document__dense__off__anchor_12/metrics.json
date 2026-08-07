@@ -1,0 +1,12 @@
+{
+  "mode": "dense",
+  "n_queries": 12,
+  "hit_rate_at_1": 0.9166666666666666,
+  "hit_rate_at_3": 1.0,
+  "hit_rate_at_5": 1.0,
+  "mrr_at_5": 0.9583333333333334,
+  "graded_query_count": 12,
+  "answerable_at_5": 1.0,
+  "ndcg_at_5": 0.8747946312037528,
+  "map_at_5": 0.8611111111111112
+}

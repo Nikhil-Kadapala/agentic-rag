@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Retrieval Evidence Report</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; background:#0f1115; color:#e8eaed; margin:0; }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 18px 64px; }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    h2 { margin-top: 32px; border-bottom: 1px solid #2a2f3a; padding-bottom: 6px; }
+    .muted { color:#9aa0a6; }
+    .cards { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin: 16px 0; }
+    .card { background:#171a21; border:1px solid #2a2f3a; border-radius:10px; padding:12px; }
+    .stat { font-size: 22px; font-weight: 700; }
+    table { width:100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border:1px solid #2a2f3a; padding:8px; vertical-align: top; text-align:left; }
+    th { background:#1c212b; color:#9aa0a6; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+    @media (max-width: 800px) { .cards { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Retrieval Evidence Report</h1>
+  <p class="muted">Claim reconciliation against TASKS.md retrieval work (06/19–07/24). Generation metrics are deferred.</p>
+  <div class="cards">
+    <div class="card"><div class="muted">Reproduced</div><div class="stat" style="color:#81c995">5</div></div>
+    <div class="card"><div class="muted">Partial</div><div class="stat" style="color:#fdd663">2</div></div>
+    <div class="card"><div class="muted">Not reproduced</div><div class="stat" style="color:#f28b82">1</div></div>
+    <div class="card"><div class="muted">Deferred</div><div class="stat" style="color:#9aa0a6">1</div></div>
+  </div>
+
+  <h2>Claims</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Claim</th><th>Status</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>06/19</td><td><code>2026-06-19-retrieval-accuracy</code><br/>CLI RAG chatbot retrieval accuracy measured over a knowledge base</td><td style='color:#81c995;font-weight:600'>reproduced</td><td><ul><li><code>report__firecrawl-v1__fixed_lines__bm25__off__harness_74</code> — HR@1=60.81% HR@5=83.78% MRR@5=0.6820</li><li><code>report__firecrawl-v1__header_aware__bm25__off__harness_74</code> — HR@1=59.46% HR@5=77.03% MRR@5=0.6698</li><li><code>report__firecrawl-v1__header_aware_split__bm25__off__harness_74</code> — HR@1=58.11% HR@5=79.73% MRR@5=0.6691</li></ul><p class='muted'>Any report-grade BM25/dense/hybrid run on harness_74 satisfies the retrieval half.</p></td></tr><tr><td>06/19</td><td><code>2026-06-19-faithfulness</code><br/>Faithfulness of generated answers measured</td><td style='color:#9aa0a6;font-weight:600'>deferred</td><td><em>No matching runs</em><p class='muted'>Generation-stage metric; deferred until retrieval evidence is frozen.</p></td></tr><tr><td>06/26</td><td><code>2026-06-26-chunking-comparison</code><br/>Fixed-length vs header/semantic chunking compared on retrieval metrics</td><td style='color:#81c995;font-weight:600'>reproduced</td><td><ul><li><code>report__firecrawl-v1__fixed_lines__bm25__off__anchor_12</code> — HR@1=58.33% HR@5=83.33% MRR@5=0.6694</li><li><code>report__firecrawl-v1__header_aware__bm25__off__anchor_12</code> — HR@1=50.00% HR@5=75.00% MRR@5=0.5861</li></ul><p class='muted'></p></td></tr><tr><td>07/03</td><td><code>2026-07-03-header-aware-gains</code><br/>Header-aware chunking improved HR@1/HR@5/MRR vs naive line-range baseline</td><td style='color:#fdd663;font-weight:600'>partially_reproduced</td><td><ul><li><code>report__firecrawl-v1__fixed_lines__bm25__off__anchor_12</code> — HR@1=58.33% HR@5=83.33% MRR@5=0.6694</li><li><code>report__firecrawl-v1__fixed_lines__dense__off__anchor_12</code> — HR@1=91.67% HR@5=91.67% MRR@5=0.9167</li><li><code>report__firecrawl-v1__fixed_lines__hybrid_rrf__off__anchor_12</code> — HR@1=75.00% HR@5=91.67% MRR@5=0.8333</li><li><code>report__firecrawl-v1__header_aware__bm25__off__anchor_12</code> — HR@1=50.00% HR@5=75.00% MRR@5=0.5861</li><li><code>report__firecrawl-v1__header_aware__dense__off__anchor_12</code> — HR@1=66.67% HR@5=91.67% MRR@5=0.7778</li></ul><p class='muted'>Historical numbers: HR@1 ~33%→66.67%, HR@5 ~58%→91.67%, MRR@5 ~0.38→0.7778.</p></td></tr><tr><td>07/10</td><td><code>2026-07-10-mode-rerank-matrix</code><br/>BM25 / dense / hybrid RRF evaluated with and without reranker</td><td style='color:#81c995;font-weight:600'>reproduced</td><td><ul><li><code>report__firecrawl-v1__header_aware_split__bm25__off__harness_74</code> — HR@1=58.11% HR@5=79.73% MRR@5=0.6691</li><li><code>report__firecrawl-v1__header_aware_split__dense__off__harness_74</code> — HR@1=67.57% HR@5=89.19% MRR@5=0.7633</li><li><code>report__firecrawl-v1__header_aware_split__hybrid_rrf__flashrank__harness_74</code> — HR@1=66.22% HR@5=91.89% MRR@5=0.7649</li><li><code>report__firecrawl-v1__header_aware_split__hybrid_rrf__off__harness_74</code> — HR@1=72.97% HR@5=90.54% MRR@5=0.7995</li></ul><p class='muted'></p></td></tr><tr><td>07/10</td><td><code>2026-07-10-golden-set-size</code><br/>Evaluation used a ~75-example golden set</td><td style='color:#fdd663;font-weight:600'>partially_reproduced</td><td><ul><li><code>report__firecrawl-v1__header_aware_split__bm25__off__harness_74</code> — HR@1=58.11% HR@5=79.73% MRR@5=0.6691</li></ul><p class='muted'>Repository set has 74 cases; claim is partially reproduced with documented correction.</p></td></tr><tr><td>07/17</td><td><code>2026-07-17-hybrid-config</code><br/>Balanced hybrid retrieval config selected for the use case</td><td style='color:#81c995;font-weight:600'>reproduced</td><td><ul><li><code>report__firecrawl-v1__header_aware_split__hybrid_rrf__off__harness_74</code> — HR@1=72.97% HR@5=90.54% MRR@5=0.7995</li></ul><p class='muted'></p></td></tr><tr><td>07/24</td><td><code>2026-07-24-no-chunking</code><br/>No-chunking / document-level embedding compared to header-aware chunking</td><td style='color:#81c995;font-weight:600'>reproduced</td><td><ul><li><code>report__firecrawl-v1__document__bm25__off__anchor_12</code> — HR@1=50.00% HR@5=83.33% MRR@5=0.6389</li><li><code>report__firecrawl-v1__header_aware_split__bm25__off__anchor_12</code> — HR@1=50.00% HR@5=83.33% MRR@5=0.6028</li></ul><p class='muted'>OKF/YAML frontmatter itself is unsupported; document chunker is the control.</p></td></tr><tr><td>07/17</td><td><code>2026-07-17-okf</code><br/>Knowledge base extended to Google OKF with YAML frontmatter</td><td style='color:#f28b82;font-weight:600'>not_reproduced</td><td><em>No matching runs</em><p class='muted'>No OKF schema, frontmatter parser, or bundle exists in this repository.</p></td></tr>
+    </tbody>
+  </table>
+
+  <h2>All runs (22)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Run</th><th>Chunker</th><th>Mode</th><th>Reranker</th><th>Split</th>
+        <th>HR@1</th><th>HR@5</th><th>MRR@5</th>
+        <th>Ans@5</th><th>nDCG@5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>report__firecrawl-v1__document__bm25__off__anchor_12</code></td><td>document</td><td>bm25</td><td>off</td><td>anchor_12</td><td>50.00%</td><td>83.33%</td><td>0.6389</td><td>83%</td><td>0.591</td></tr><tr><td><code>report__firecrawl-v1__document__bm25__off__harness_74</code></td><td>document</td><td>bm25</td><td>off</td><td>harness_74</td><td>56.76%</td><td>81.08%</td><td>0.6615</td><td>83%</td><td>0.591</td></tr><tr><td><code>report__firecrawl-v1__document__dense__off__anchor_12</code></td><td>document</td><td>dense</td><td>off</td><td>anchor_12</td><td>91.67%</td><td>100.00%</td><td>0.9583</td><td>100%</td><td>0.875</td></tr><tr><td><code>report__firecrawl-v1__document__hybrid_rrf__off__anchor_12</code></td><td>document</td><td>hybrid_rrf</td><td>off</td><td>anchor_12</td><td>83.33%</td><td>91.67%</td><td>0.8750</td><td>100%</td><td>0.789</td></tr><tr><td><code>report__firecrawl-v1__fixed_lines__bm25__off__anchor_12</code></td><td>fixed_lines</td><td>bm25</td><td>off</td><td>anchor_12</td><td>58.33%</td><td>83.33%</td><td>0.6694</td><td>83%</td><td>0.582</td></tr><tr><td><code>report__firecrawl-v1__fixed_lines__bm25__off__harness_74</code></td><td>fixed_lines</td><td>bm25</td><td>off</td><td>harness_74</td><td>60.81%</td><td>83.78%</td><td>0.6820</td><td>83%</td><td>0.582</td></tr><tr><td><code>report__firecrawl-v1__fixed_lines__dense__off__anchor_12</code></td><td>fixed_lines</td><td>dense</td><td>off</td><td>anchor_12</td><td>91.67%</td><td>91.67%</td><td>0.9167</td><td>100%</td><td>0.784</td></tr><tr><td><code>report__firecrawl-v1__fixed_lines__grep__off__anchor_12</code></td><td>fixed_lines</td><td>grep</td><td>off</td><td>anchor_12</td><td>50.00%</td><td>50.00%</td><td>0.5119</td><td>67%</td><td>0.481</td></tr><tr><td><code>report__firecrawl-v1__fixed_lines__hybrid_rrf__off__anchor_12</code></td><td>fixed_lines</td><td>hybrid_rrf</td><td>off</td><td>anchor_12</td><td>75.00%</td><td>91.67%</td><td>0.8333</td><td>100%</td><td>0.774</td></tr><tr><td><code>report__firecrawl-v1__header_aware__bm25__off__anchor_12</code></td><td>header_aware</td><td>bm25</td><td>off</td><td>anchor_12</td><td>50.00%</td><td>75.00%</td><td>0.5861</td><td>75%</td><td>0.497</td></tr><tr><td><code>report__firecrawl-v1__header_aware__bm25__off__harness_74</code></td><td>header_aware</td><td>bm25</td><td>off</td><td>harness_74</td><td>59.46%</td><td>77.03%</td><td>0.6698</td><td>75%</td><td>0.497</td></tr><tr><td><code>report__firecrawl-v1__header_aware__dense__off__anchor_12</code></td><td>header_aware</td><td>dense</td><td>off</td><td>anchor_12</td><td>66.67%</td><td>91.67%</td><td>0.7778</td><td>100%</td><td>0.758</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__bm25__flashrank__anchor_12</code></td><td>header_aware_split</td><td>bm25</td><td>flashrank</td><td>anchor_12</td><td>66.67%</td><td>91.67%</td><td>0.7917</td><td>100%</td><td>0.640</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__bm25__off__anchor_12</code></td><td>header_aware_split</td><td>bm25</td><td>off</td><td>anchor_12</td><td>50.00%</td><td>83.33%</td><td>0.6028</td><td>83%</td><td>0.514</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__bm25__off__harness_74</code></td><td>header_aware_split</td><td>bm25</td><td>off</td><td>harness_74</td><td>58.11%</td><td>79.73%</td><td>0.6691</td><td>83%</td><td>0.514</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__dense__off__anchor_12</code></td><td>header_aware_split</td><td>dense</td><td>off</td><td>anchor_12</td><td>66.67%</td><td>91.67%</td><td>0.7778</td><td>100%</td><td>0.758</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__dense__off__harness_74</code></td><td>header_aware_split</td><td>dense</td><td>off</td><td>harness_74</td><td>67.57%</td><td>89.19%</td><td>0.7633</td><td>100%</td><td>0.758</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__hybrid_rrf__flashrank__anchor_12</code></td><td>header_aware_split</td><td>hybrid_rrf</td><td>flashrank</td><td>anchor_12</td><td>58.33%</td><td>91.67%</td><td>0.7111</td><td>100%</td><td>0.620</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__hybrid_rrf__flashrank__harness_74</code></td><td>header_aware_split</td><td>hybrid_rrf</td><td>flashrank</td><td>harness_74</td><td>66.22%</td><td>91.89%</td><td>0.7649</td><td>100%</td><td>0.620</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__hybrid_rrf__off__anchor_12</code></td><td>header_aware_split</td><td>hybrid_rrf</td><td>off</td><td>anchor_12</td><td>66.67%</td><td>91.67%</td><td>0.7569</td><td>100%</td><td>0.635</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__hybrid_rrf__off__harness_74</code></td><td>header_aware_split</td><td>hybrid_rrf</td><td>off</td><td>harness_74</td><td>72.97%</td><td>90.54%</td><td>0.7995</td><td>100%</td><td>0.635</td></tr><tr><td><code>report__firecrawl-v1__header_aware_split__hybrid_score__off__anchor_12</code></td><td>header_aware_split</td><td>hybrid_score</td><td>off</td><td>anchor_12</td><td>58.33%</td><td>91.67%</td><td>0.7000</td><td>100%</td><td>0.614</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>OKF / YAML frontmatter / OpenWiki / PDF compiler claims remain unsupported by this repository.</li>
+    <li>Dense / hybrid / FlashRank runs require API credentials and are skipped when unavailable.</li>
+    <li>Historical percentage claims may differ due to corpus drift; directionality is the reproduction target.</li>
+    <li>Golden set size is 74 cases in-repo, not 75 as stated in TASKS.md.</li>
+  </ul>
+</main>
+</body>
+</html>

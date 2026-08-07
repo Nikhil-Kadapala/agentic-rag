@@ -1,0 +1,108 @@
+{
+  "claims": [
+    {
+      "id": "2026-06-19-retrieval-accuracy",
+      "date": "06/19",
+      "summary": "CLI RAG chatbot retrieval accuracy measured over a knowledge base",
+      "status": "reproduced",
+      "matching_runs": [
+        "report__firecrawl-v1__fixed_lines__bm25__off__harness_74",
+        "report__firecrawl-v1__header_aware__bm25__off__harness_74",
+        "report__firecrawl-v1__header_aware_split__bm25__off__harness_74"
+      ],
+      "notes": "Any report-grade BM25/dense/hybrid run on harness_74 satisfies the retrieval half."
+    },
+    {
+      "id": "2026-06-19-faithfulness",
+      "date": "06/19",
+      "summary": "Faithfulness of generated answers measured",
+      "status": "deferred",
+      "matching_runs": [],
+      "notes": "Generation-stage metric; deferred until retrieval evidence is frozen."
+    },
+    {
+      "id": "2026-06-26-chunking-comparison",
+      "date": "06/26",
+      "summary": "Fixed-length vs header/semantic chunking compared on retrieval metrics",
+      "status": "reproduced",
+      "matching_runs": [
+        "report__firecrawl-v1__fixed_lines__bm25__off__anchor_12",
+        "report__firecrawl-v1__header_aware__bm25__off__anchor_12"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "2026-07-03-header-aware-gains",
+      "date": "07/03",
+      "summary": "Header-aware chunking improved HR@1/HR@5/MRR vs naive line-range baseline",
+      "status": "partially_reproduced",
+      "matching_runs": [
+        "report__firecrawl-v1__fixed_lines__bm25__off__anchor_12",
+        "report__firecrawl-v1__fixed_lines__dense__off__anchor_12",
+        "report__firecrawl-v1__fixed_lines__hybrid_rrf__off__anchor_12",
+        "report__firecrawl-v1__header_aware__bm25__off__anchor_12",
+        "report__firecrawl-v1__header_aware__dense__off__anchor_12"
+      ],
+      "notes": "Historical numbers: HR@1 ~33%\u219266.67%, HR@5 ~58%\u219291.67%, MRR@5 ~0.38\u21920.7778."
+    },
+    {
+      "id": "2026-07-10-mode-rerank-matrix",
+      "date": "07/10",
+      "summary": "BM25 / dense / hybrid RRF evaluated with and without reranker",
+      "status": "reproduced",
+      "matching_runs": [
+        "report__firecrawl-v1__header_aware_split__bm25__off__harness_74",
+        "report__firecrawl-v1__header_aware_split__dense__off__harness_74",
+        "report__firecrawl-v1__header_aware_split__hybrid_rrf__flashrank__harness_74",
+        "report__firecrawl-v1__header_aware_split__hybrid_rrf__off__harness_74"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "2026-07-10-golden-set-size",
+      "date": "07/10",
+      "summary": "Evaluation used a ~75-example golden set",
+      "status": "partially_reproduced",
+      "matching_runs": [
+        "report__firecrawl-v1__header_aware_split__bm25__off__harness_74"
+      ],
+      "notes": "Repository set has 74 cases; claim is partially reproduced with documented correction."
+    },
+    {
+      "id": "2026-07-17-hybrid-config",
+      "date": "07/17",
+      "summary": "Balanced hybrid retrieval config selected for the use case",
+      "status": "reproduced",
+      "matching_runs": [
+        "report__firecrawl-v1__header_aware_split__hybrid_rrf__off__harness_74"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "2026-07-24-no-chunking",
+      "date": "07/24",
+      "summary": "No-chunking / document-level embedding compared to header-aware chunking",
+      "status": "reproduced",
+      "matching_runs": [
+        "report__firecrawl-v1__document__bm25__off__anchor_12",
+        "report__firecrawl-v1__header_aware_split__bm25__off__anchor_12"
+      ],
+      "notes": "OKF/YAML frontmatter itself is unsupported; document chunker is the control."
+    },
+    {
+      "id": "2026-07-17-okf",
+      "date": "07/17",
+      "summary": "Knowledge base extended to Google OKF with YAML frontmatter",
+      "status": "not_reproduced",
+      "matching_runs": [],
+      "notes": "No OKF schema, frontmatter parser, or bundle exists in this repository."
+    }
+  ],
+  "summary": {
+    "reproduced": 5,
+    "partially_reproduced": 2,
+    "not_reproduced": 1,
+    "deferred": 1
+  },
+  "run_count": 22
+}

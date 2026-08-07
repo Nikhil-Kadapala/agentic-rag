@@ -1,0 +1,12 @@
+{
+  "mode": "grep",
+  "n_queries": 12,
+  "hit_rate_at_1": 0.5,
+  "hit_rate_at_3": 0.5,
+  "hit_rate_at_5": 0.5,
+  "mrr_at_5": 0.511904761904762,
+  "graded_query_count": 12,
+  "answerable_at_5": 0.6666666666666666,
+  "ndcg_at_5": 0.48081902209665034,
+  "map_at_5": 0.38375
+}

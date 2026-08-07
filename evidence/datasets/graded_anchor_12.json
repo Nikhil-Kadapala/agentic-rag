@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "description": "Graded relevance overlay for anchor_12. Grades: 3=complete standalone answer, 2=valid alternative, 1=related/partial, 0=default for unlisted. Unlisted retrieved sources score as 0.",
+  "answerable_threshold": 2,
+  "cases": [
+    {
+      "query": "how to scrape a webpage",
+      "intent": "answerable_howto",
+      "graded_sources": [
+        {"source": "features/scrape.md", "grade": 3, "note": "canonical scrape feature page"},
+        {"source": "api-reference/endpoint/scrape.md", "grade": 3, "note": "scrape API contract"},
+        {"source": "advanced-scraping-guide.md", "grade": 2, "note": "deeper scrape configuration"},
+        {"source": "developer-guides/usage-guides/choosing-the-data-extractor.md", "grade": 2, "note": "when to use scrape vs alternatives"},
+        {"source": "quickstarts/python.md", "grade": 2, "note": "python scrape recipe"},
+        {"source": "quickstarts/nodejs.md", "grade": 2, "note": "node scrape recipe"},
+        {"source": "quickstarts/django.md", "grade": 2, "note": "django scrape_view answers the how-to"},
+        {"source": "quickstarts/flask.md", "grade": 2, "note": "flask scrape recipe"},
+        {"source": "quickstarts/fastapi.md", "grade": 2, "note": "fastapi scrape recipe"},
+        {"source": "quickstarts/express.md", "grade": 2, "note": "express scrape recipe"},
+        {"source": "quickstarts/nextjs.md", "grade": 2, "note": "nextjs scrape recipe"},
+        {"source": "quickstarts/rails.md", "grade": 2, "note": "rails scrape recipe"},
+        {"source": "quickstarts/spring-boot.md", "grade": 2, "note": "spring-boot scrape recipe"},
+        {"source": "quickstarts/php.md", "grade": 2, "note": "php scrape recipe"},
+        {"source": "quickstarts/laravel.md", "grade": 2, "note": "laravel scrape recipe"},
+        {"source": "features/parse.md", "grade": 1, "note": "related document parsing; not primary webpage scrape"},
+        {"source": "features/crawl.md", "grade": 1, "note": "crawl uses scrape-like ops but different intent"}
+      ]
+    },
+    {
+      "query": "what is the crawl endpoint",
+      "intent": "discrimination",
+      "graded_sources": [
+        {"source": "api-reference/endpoint/crawl-post.md", "grade": 3, "note": "POST crawl endpoint reference"},
+        {"source": "features/crawl.md", "grade": 2, "note": "crawl feature overview"},
+        {"source": "api-reference/endpoint/crawl-get.md", "grade": 1, "note": "status GET; related but not the create endpoint"},
+        {"source": "api-reference/endpoint/crawl-params-preview.md", "grade": 1, "note": "params helper; partial"}
+      ]
+    },
+    {
+      "query": "how do I use map search",
+      "intent": "answerable_howto",
+      "graded_sources": [
+        {"source": "features/map.md", "grade": 3, "note": "map feature guide"},
+        {"source": "api-reference/endpoint/map.md", "grade": 3, "note": "map API reference"},
+        {"source": "sdks/cli.md", "grade": 1, "note": "may mention map; not the primary how-to"}
+      ]
+    },
+    {
+      "query": "connect firecrawl to dify",
+      "intent": "discrimination",
+      "graded_sources": [
+        {"source": "developer-guides/workflow-automation/dify.md", "grade": 3, "note": "dify integration guide"},
+        {"source": "developer-guides/workflow-automation/n8n.md", "grade": 1, "note": "sibling automation guide"},
+        {"source": "developer-guides/workflow-automation/zapier.md", "grade": 1, "note": "sibling automation guide"}
+      ]
+    },
+    {
+      "query": "python sdk get started",
+      "intent": "answerable_howto",
+      "graded_sources": [
+        {"source": "quickstarts/python.md", "grade": 3, "note": "python quickstart"},
+        {"source": "sdks/overview.md", "grade": 3, "note": "SDK overview"},
+        {"source": "sdks/cli.md", "grade": 1, "note": "CLI adjacent"},
+        {"source": "quickstarts/fastapi.md", "grade": 1, "note": "python web framework; not general SDK start"}
+      ]
+    },
+    {
+      "query": "how to set up mcp server",
+      "intent": "answerable_howto",
+      "graded_sources": [
+        {"source": "mcp-server.md", "grade": 3, "note": "MCP server setup"},
+        {"source": "developer-guides/mcp-setup-guides/claude-ai.md", "grade": 2, "note": "claude MCP client setup"},
+        {"source": "developer-guides/mcp-setup-guides/chatgpt.md", "grade": 2, "note": "chatgpt MCP setup"},
+        {"source": "developer-guides/mcp-setup-guides/oauth.md", "grade": 2, "note": "MCP OAuth setup"},
+        {"source": "developer-guides/mcp-setup-guides/factory-ai.md", "grade": 2, "note": "factory AI MCP setup"},
+        {"source": "ai-onboarding.md", "grade": 1, "note": "agent onboarding adjacent"}
+      ]
+    },
+    {
+      "query": "what is lockdown mode",
+      "intent": "discrimination",
+      "graded_sources": [
+        {"source": "features/lockdown.md", "grade": 3, "note": "unique definition of lockdown mode"}
+      ]
+    },
+    {
+      "query": "error codes and rate limit guidance",
+      "intent": "discrimination",
+      "graded_sources": [
+        {"source": "api-reference/errors.md", "grade": 3, "note": "error catalog and rate-limit guidance"},
+        {"source": "api-reference/endpoint/credit-usage.md", "grade": 1, "note": "usage adjacent; not error codes"}
+      ]
+    },
+    {
+      "query": "browser interact playwright execution",
+      "intent": "answerable_howto",
+      "graded_sources": [
+        {"source": "features/interact.md", "grade": 3, "note": "browser interact feature"},
+        {"source": "api-reference/endpoint/browser-execute.md", "grade": 3, "note": "browser execute API"},
+        {"source": "api-reference/endpoint/scrape-execute.md", "grade": 2, "note": "page actions on scrape session"},
+        {"source": "api-reference/endpoint/browser-create.md", "grade": 1, "note": "browser session create; partial"}
+      ]
+    },
+    {
+      "query": "how to generate brand style guides",
+      "intent": "discrimination",
+      "graded_sources": [
+        {"source": "developer-guides/cookbooks/brand-style-guide-generator-cookbook.md", "grade": 3, "note": "brand style guide cookbook"}
+      ]
+    },
+    {
+      "query": "scrape amazon products",
+      "intent": "answerable_howto",
+      "graded_sources": [
+        {"source": "developer-guides/common-sites/amazon.md", "grade": 3, "note": "amazon-specific scrape guide"},
+        {"source": "features/scrape.md", "grade": 1, "note": "generic scrape; not amazon-specific"},
+        {"source": "use-cases/product-ecommerce.md", "grade": 2, "note": "ecommerce product extraction use case"},
+        {"source": "api-reference/endpoint/scrape.md", "grade": 1, "note": "generic scrape API"}
+      ]
+    },
+    {
+      "query": "what is fire-1 extract agent",
+      "intent": "discrimination",
+      "graded_sources": [
+        {"source": "agents/fire-1-extract.md", "grade": 3, "note": "FIRE-1 agent docs"},
+        {"source": "features/agent.md", "grade": 2, "note": "general agent feature; related"},
+        {"source": "features/ask.md", "grade": 1, "note": "adjacent agentic ask feature"}
+      ]
+    }
+  ]
+}

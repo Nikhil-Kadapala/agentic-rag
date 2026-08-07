@@ -1,0 +1,12 @@
+{
+  "mode": "hybrid_score",
+  "n_queries": 12,
+  "hit_rate_at_1": 0.5833333333333334,
+  "hit_rate_at_3": 0.75,
+  "hit_rate_at_5": 0.9166666666666666,
+  "mrr_at_5": 0.7000000000000001,
+  "graded_query_count": 12,
+  "answerable_at_5": 1.0,
+  "ndcg_at_5": 0.6140924337921573,
+  "map_at_5": 0.5121296296296297
+}

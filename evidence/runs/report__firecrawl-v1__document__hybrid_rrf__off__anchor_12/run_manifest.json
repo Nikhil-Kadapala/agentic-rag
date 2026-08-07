@@ -1,0 +1,47 @@
+{
+  "run_id": "report__firecrawl-v1__document__hybrid_rrf__off__anchor_12",
+  "grade": "report",
+  "created_at": "2026-08-06T14:43:59+00:00",
+  "git_commit": "a9d4c95017c39c1d0a2f9615949aaa3ccce9ef9d",
+  "snapshot_id": "firecrawl-v1",
+  "config": {
+    "chunker": "document",
+    "mode": "hybrid_rrf",
+    "reranker": "off",
+    "split": "anchor_12",
+    "top_k": 5,
+    "retrieve_k": 5,
+    "embedding_model": "gemini-embedding-001",
+    "grade": "report",
+    "corpus_dir": "/Users/nikhilk/gitrepos/agentic-rag/docs/firecrawl",
+    "snapshot_id": "firecrawl-v1"
+  },
+  "index_meta": {
+    "indexed": true,
+    "index_path": "/Users/nikhilk/gitrepos/agentic-rag/evidence/runs/report__firecrawl-v1__document__hybrid_rrf__off__anchor_12/index/index.json",
+    "files": 168,
+    "chunks": 168,
+    "oversized_chunks": 44,
+    "embedded": true,
+    "index_bytes": 14189028
+  },
+  "metrics": {
+    "mode": "hybrid_rrf",
+    "n_queries": 12,
+    "hit_rate_at_1": 0.8333333333333334,
+    "hit_rate_at_3": 0.9166666666666666,
+    "hit_rate_at_5": 0.9166666666666666,
+    "mrr_at_5": 0.875,
+    "graded_query_count": 12,
+    "answerable_at_5": 1.0,
+    "ndcg_at_5": 0.7888088861013745,
+    "map_at_5": 0.7622222222222224
+  },
+  "artifacts": {
+    "config": "config.resolved.json",
+    "per_query": "results.per_query.jsonl",
+    "metrics": "metrics.json",
+    "report": "report.md",
+    "index_meta": "index_meta.json"
+  }
+}

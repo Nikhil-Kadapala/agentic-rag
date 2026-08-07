@@ -1,0 +1,18 @@
+{
+  "name": "report_style",
+  "case_ids": [
+    "harness_74:0001",
+    "harness_74:0002",
+    "harness_74:0003",
+    "harness_74:0004",
+    "harness_74:0005",
+    "harness_74:0006",
+    "harness_74:0007",
+    "harness_74:0008",
+    "harness_74:0009",
+    "harness_74:0010",
+    "harness_74:0011",
+    "harness_74:0012"
+  ],
+  "description": "Alias of anchor_12 for historical report reproduction"
+}

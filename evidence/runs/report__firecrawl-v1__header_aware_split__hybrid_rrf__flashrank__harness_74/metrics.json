@@ -1,0 +1,12 @@
+{
+  "mode": "hybrid_rrf+flashrank",
+  "n_queries": 74,
+  "hit_rate_at_1": 0.6621621621621622,
+  "hit_rate_at_3": 0.8513513513513513,
+  "hit_rate_at_5": 0.918918918918919,
+  "mrr_at_5": 0.7648648648648649,
+  "graded_query_count": 12,
+  "answerable_at_5": 1.0,
+  "ndcg_at_5": 0.6203721808530142,
+  "map_at_5": 0.5436111111111112
+}

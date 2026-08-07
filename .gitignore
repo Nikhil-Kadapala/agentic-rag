@@ -227,5 +227,8 @@ src/agentic_rag/data/
 # Eval outputs and local datasets
 data/
 
+# Evidence-track rebuilt indexes (manifests/metrics/reports stay tracked)
+evidence/runs/*/index/
+
 # Firecrawl CLI state
 .firecrawl/

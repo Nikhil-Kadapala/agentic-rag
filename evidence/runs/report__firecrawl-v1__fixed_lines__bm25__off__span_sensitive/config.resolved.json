@@ -1,0 +1,14 @@
+{
+  "chunker": "fixed_lines",
+  "mode": "bm25",
+  "reranker": "off",
+  "split": "span_sensitive",
+  "top_k": 5,
+  "retrieve_k": 5,
+  "embedding_model": "gemini-embedding-001",
+  "grade": "report",
+  "corpus_dir": "/Users/nikhilk/gitrepos/agentic-rag/docs/firecrawl",
+  "snapshot_id": "firecrawl-v1",
+  "eval_kind": "span",
+  "iou_hit_threshold": 0.0
+}

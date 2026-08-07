@@ -51,8 +51,8 @@ from agentic_rag.retriever.hybrid_retriever import HybridRetriever
 from agentic_rag.stages import GenerateInput, IndexInput, RerankInput, SearchInput
 
 _STAGE_COMMANDS = ("index", "search", "rerank", "generate")
-_COMMANDS = {*_STAGE_COMMANDS, "ask", "eval"}
-
+_EVIDENCE_COMMANDS = ("snapshot", "registry", "run", "matrix", "report", "rescore")
+_COMMANDS = {*_STAGE_COMMANDS, "ask", "eval", "evidence"}
 
 def _api_key() -> str | None:
     return os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
@@ -306,6 +306,106 @@ def _run_eval(args: argparse.Namespace, settings: Settings) -> int:
 
 
 # ---------------------------------------------------------------------------
+# Evidence track: snapshot / registry / run / matrix / report
+# ---------------------------------------------------------------------------
+
+
+def _repo_root() -> Path:
+    return Path(__file__).resolve().parent.parent.parent
+
+
+def _run_evidence(args: argparse.Namespace, settings: Settings) -> int:
+    from agentic_rag.evidence.corpus import create_snapshot, default_evidence_root
+    from agentic_rag.evidence.matrix import ExperimentSpec
+    from agentic_rag.evidence.registry import build_registry
+    from agentic_rag.evidence.report import generate_claim_report
+    from agentic_rag.evidence.runner import run_experiment, run_matrix
+
+    repo_root = _repo_root()
+    evidence_root = default_evidence_root(repo_root)
+    sub = args.evidence_command
+
+    if sub == "snapshot":
+        corpus = Path(args.corpus) if args.corpus else (repo_root / settings.docs_dir)
+        manifest = create_snapshot(
+            corpus,
+            snapshot_id=args.snapshot_id,
+            evidence_root=evidence_root,
+            repo_root=repo_root,
+        )
+        print(
+            f"Snapshot {manifest.snapshot_id}: {manifest.file_count} files, "
+            f"{manifest.total_lines} lines → {evidence_root / 'corpus' / 'snapshots' / manifest.snapshot_id}"
+        )
+        return 0
+
+    if sub == "registry":
+        registry = build_registry(repo_root=repo_root, evidence_root=evidence_root)
+        print(
+            f"Registry: {registry.case_count} cases across "
+            f"{len(registry.datasets)} datasets / {len(registry.splits)} splits"
+        )
+        for note in registry.notes:
+            print(f"  note: {note}")
+        return 0
+
+    if sub == "run":
+        spec = ExperimentSpec(
+            chunker=args.chunker,
+            mode=args.mode,
+            reranker=args.reranker,
+            split=args.split,
+        )
+        run_dir = run_experiment(
+            spec,
+            grade=args.grade,
+            corpus_dir=Path(args.corpus) if args.corpus else None,
+            evidence_root=evidence_root,
+            repo_root=repo_root,
+            snapshot_id=args.snapshot_id,
+            force=args.force,
+            verbose=not args.quiet,
+        )
+        print(f"Run written: {run_dir}")
+        return 0
+
+    if sub == "matrix":
+        paths = run_matrix(
+            args.profile,
+            grade=args.grade,
+            evidence_root=evidence_root,
+            repo_root=repo_root,
+            snapshot_id=args.snapshot_id,
+            force=args.force,
+            verbose=not args.quiet,
+        )
+        print(f"Matrix complete: {len(paths)} runs")
+        for p in paths:
+            print(f"  {p.name}")
+        return 0
+
+    if sub == "report":
+        out = generate_claim_report(evidence_root=evidence_root, repo_root=repo_root)
+        print(f"Claim report: {out}")
+        return 0
+
+    if sub == "rescore":
+        from agentic_rag.evidence.runner import rescore_runs
+
+        paths = rescore_runs(
+            evidence_root=evidence_root,
+            repo_root=repo_root,
+            split=args.split,
+            verbose=not args.quiet,
+        )
+        print(f"Rescored {len(paths)} runs")
+        return 0
+
+    print(f"Unknown evidence command: {sub}", file=sys.stderr)
+    return 1
+
+
+# ---------------------------------------------------------------------------
 # Parser + entry point
 # ---------------------------------------------------------------------------
 
@@ -419,6 +519,57 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Candidates to over-fetch before reranking (default: from config, 20).",
     )
 
+    p_ev = sub.add_parser(
+        "evidence",
+        help="Retrieval evidence track: snapshots, registry, experiment runs, claim reports.",
+    )
+    ev = p_ev.add_subparsers(dest="evidence_command", required=True)
+
+    p_snap = ev.add_parser("snapshot", help="Create an immutable corpus snapshot manifest.")
+    p_snap.add_argument("--corpus", default=None, help="Corpus directory (default: docs/firecrawl).")
+    p_snap.add_argument("--snapshot-id", default=None, help="Optional snapshot id.")
+
+    ev.add_parser("registry", help="Build the reconciled evaluation registry and splits.")
+
+    p_run = ev.add_parser("run", help="Run one chunker/mode/reranker/split combination.")
+    p_run.add_argument("--chunker", required=True, help="fixed_lines|header_aware|header_aware_split|document")
+    p_run.add_argument(
+        "--mode",
+        required=True,
+        choices=["grep", "bm25", "dense", "hybrid_rrf", "hybrid_score"],
+    )
+    p_run.add_argument("--reranker", default="off", choices=["off", "flashrank"])
+    p_run.add_argument("--split", default="anchor_12", help="Split name from the registry.")
+    p_run.add_argument("--grade", default="report", choices=["report", "diag"])
+    p_run.add_argument("--corpus", default=None)
+    p_run.add_argument("--snapshot-id", default=None)
+    p_run.add_argument("--force", action="store_true", help="Overwrite an existing report-grade run.")
+    p_run.add_argument("--quiet", action="store_true")
+
+    p_mat = ev.add_parser("matrix", help="Run a named experiment profile.")
+    p_mat.add_argument(
+        "--profile",
+        default="offline",
+        choices=["offline", "api", "span_dense", "full"],
+    )
+    p_mat.add_argument("--grade", default="report", choices=["report", "diag"])
+    p_mat.add_argument("--snapshot-id", default=None)
+    p_mat.add_argument("--force", action="store_true")
+    p_mat.add_argument("--quiet", action="store_true")
+
+    ev.add_parser("report", help="Generate claim reconciliation HTML from run manifests.")
+
+    p_rescore = ev.add_parser(
+        "rescore",
+        help="Re-apply graded metrics to existing runs without re-retrieving.",
+    )
+    p_rescore.add_argument(
+        "--split",
+        default=None,
+        help="Only rescore runs for this split (default: all report runs).",
+    )
+    p_rescore.add_argument("--quiet", action="store_true")
+
     return parser
 
 
@@ -437,6 +588,8 @@ def main(argv: list[str] | None = None) -> int:
         return _run_stage_command(args, settings)
     if args.command == "eval":
         return _run_eval(args, settings)
+    if args.command == "evidence":
+        return _run_evidence(args, settings)
     return _run_ask(args, settings)
 
 

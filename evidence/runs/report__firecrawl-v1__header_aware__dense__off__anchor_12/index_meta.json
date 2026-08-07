@@ -1,0 +1,9 @@
+{
+  "indexed": true,
+  "index_path": "/Users/nikhilk/gitrepos/agentic-rag/evidence/runs/report__firecrawl-v1__header_aware__dense__off__anchor_12/index/index.json",
+  "files": 168,
+  "chunks": 1641,
+  "oversized_chunks": 18,
+  "embedded": true,
+  "index_bytes": 104168486
+}

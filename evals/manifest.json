@@ -1,0 +1,38 @@
+{
+  "name": "firecrawl_docs_golden",
+  "version": 1,
+  "created_for": "retrieval and answer-grounding evals over the local docs/ corpus",
+  "corpus_root": "docs",
+  "dataset": "evals/firecrawl_golden.jsonl",
+  "case_count": 184,
+  "source_coverage_case_count": 169,
+  "multi_source_case_count": 15,
+  "markdown_source_count": 169,
+  "non_markdown_docs_excluded": [
+    "fetch_docs.sh"
+  ],
+  "schema": {
+    "id": "stable unique case id",
+    "query": "user-like query to run through retrieval or RAG",
+    "expected_sources": "docs-root-relative markdown paths that should be retrieved or cited",
+    "expected_answer_contains": "short source-grounded strings useful for answer assertions",
+    "category": "coverage slice",
+    "difficulty": "source_coverage or multi_source",
+    "source_path": "single source document for generated coverage cases, null for curated cases",
+    "source_url": "best-effort public docs URL for provenance",
+    "metadata": "title, description, headings, endpoint details when available"
+  },
+  "supplemental_web_check": {
+    "tool": "firecrawl search",
+    "query": "site:docs.firecrawl.dev Firecrawl v2 docs scrape crawl map monitor parse search agent",
+    "output": ".firecrawl/search-firecrawl-v2-docs.json",
+    "top_results": [
+      "https://docs.firecrawl.dev/api-reference/v2-introduction",
+      "https://docs.firecrawl.dev/ai-onboarding",
+      "https://docs.firecrawl.dev/api-reference/endpoint/search",
+      "https://docs.firecrawl.dev/api-reference/endpoint/parse",
+      "https://docs.firecrawl.dev/api-reference/endpoint/batch-scrape"
+    ],
+    "use": "Sanity-checked major current docs areas; local docs remain authoritative for expected sources."
+  }
+}

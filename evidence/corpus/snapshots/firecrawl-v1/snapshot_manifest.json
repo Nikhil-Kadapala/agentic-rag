@@ -1,0 +1,1018 @@
+{
+  "snapshot_id": "firecrawl-v1",
+  "corpus_root": "/Users/nikhilk/gitrepos/agentic-rag/docs/firecrawl",
+  "created_at": "2026-08-06T14:26:24+00:00",
+  "file_count": 168,
+  "total_bytes": 1459639,
+  "total_lines": 41476,
+  "files": [
+    {
+      "path": "advanced-scraping-guide.md",
+      "sha256": "4f45ee24bf87663fc5827f5489595622724eadc49edbc93b9b93b78c350042df",
+      "bytes": 30753,
+      "lines": 659
+    },
+    {
+      "path": "agents/fire-1-extract.md",
+      "sha256": "be498cc608ffc5494fa6397d8f03d528cc403aa9aec433ea713640c76302c007",
+      "bytes": 6128,
+      "lines": 144
+    },
+    {
+      "path": "ai-onboarding/agent-auth.md",
+      "sha256": "65856ab1e68f688b7f696c646835a3989bc7d06c5a93cdd847895ba8a4e28ac3",
+      "bytes": 2058,
+      "lines": 41
+    },
+    {
+      "path": "ai-onboarding.md",
+      "sha256": "f626c5507146417afcdab7d05ed71b4e428a0461941f1506f017a23187786412",
+      "bytes": 27562,
+      "lines": 571
+    },
+    {
+      "path": "api-reference/endpoint/activity.md",
+      "sha256": "cce942a1e07e387539557353df894cec52028e5c70df27164ba799d47942151b",
+      "bytes": 5105,
+      "lines": 150
+    },
+    {
+      "path": "api-reference/endpoint/ask.md",
+      "sha256": "a536a58441a45350583ad5173f27aa065053a317473e2f69f1796d6e78f300fe",
+      "bytes": 7241,
+      "lines": 185
+    },
+    {
+      "path": "api-reference/endpoint/batch-scrape-delete.md",
+      "sha256": "34c319f2551f86c99f27d56ddac19f8c617b0628ac06dec1680ea3fba051af6e",
+      "bytes": 2285,
+      "lines": 84
+    },
+    {
+      "path": "api-reference/endpoint/batch-scrape-get-errors.md",
+      "sha256": "b1bbbfa288c231778ac770fc2d235b1e05eccfea595ab834029594561a065adf",
+      "bytes": 3366,
+      "lines": 119
+    },
+    {
+      "path": "api-reference/endpoint/batch-scrape-get.md",
+      "sha256": "363363bc55dceba1fecfde2c61a5f03fdb223b1819964a35be3f09fd296199ed",
+      "bytes": 8843,
+      "lines": 249
+    },
+    {
+      "path": "api-reference/endpoint/batch-scrape.md",
+      "sha256": "216a4c182b78557d96961699d98afb523c34884bfe768d612d4ac6bbdd1de3b1",
+      "bytes": 33822,
+      "lines": 915
+    },
+    {
+      "path": "api-reference/endpoint/browser-create.md",
+      "sha256": "a67dd09d95b173e6516510439c5c42885e7a1e6855d860a9d09a398172157898",
+      "bytes": 7739,
+      "lines": 182
+    },
+    {
+      "path": "api-reference/endpoint/browser-delete.md",
+      "sha256": "7b10e4dde739f1a02268dc8a6b658e1a2630c80b7cf53ad433a069fdaddcc9fd",
+      "bytes": 3120,
+      "lines": 111
+    },
+    {
+      "path": "api-reference/endpoint/browser-execute.md",
+      "sha256": "3901d2243e30994a6a9cfb58fc31b1f962ecb91063b9d63eea702a801b76704f",
+      "bytes": 6210,
+      "lines": 181
+    },
+    {
+      "path": "api-reference/endpoint/browser-list.md",
+      "sha256": "8eb77007d1d9a5c89d17510004b961bbdca0699d080cd3ac89a3f65241865f9d",
+      "bytes": 5526,
+      "lines": 161
+    },
+    {
+      "path": "api-reference/endpoint/crawl-active.md",
+      "sha256": "bb724ee475094fde346dcc5e3f164823468778a79b53c3216f7a556f7b824318",
+      "bytes": 31099,
+      "lines": 859
+    },
+    {
+      "path": "api-reference/endpoint/crawl-delete.md",
+      "sha256": "fc6e52a5006bef18a87df52c75e30255f87cd2d96b656d028eb01aa1cae6ae50",
+      "bytes": 2230,
+      "lines": 84
+    },
+    {
+      "path": "api-reference/endpoint/crawl-get-errors.md",
+      "sha256": "1742e7c2061478e4cfd14fdefd55fee8ac9e98e3a59553af1c3f765204a0d30e",
+      "bytes": 3325,
+      "lines": 119
+    },
+    {
+      "path": "api-reference/endpoint/crawl-get.md",
+      "sha256": "a632e35970adc480f50c955d87f491f33531e776dc77eb29a3fd257247744080",
+      "bytes": 8701,
+      "lines": 248
+    },
+    {
+      "path": "api-reference/endpoint/crawl-params-preview.md",
+      "sha256": "caae0197d3a159ade0c82ead4db4f581ba425e5a64bcdf37519630c0852d066c",
+      "bytes": 5556,
+      "lines": 168
+    },
+    {
+      "path": "api-reference/endpoint/crawl-post.md",
+      "sha256": "434d89505651fa4f9d60fbeffcec506270f89a5965cddc534efb75d8ac02210f",
+      "bytes": 38096,
+      "lines": 1012
+    },
+    {
+      "path": "api-reference/endpoint/credit-usage-historical.md",
+      "sha256": "c6dce0c51c57ecc277f3da1334109771d764aecad9f268f4cdb38fa04bef53f7",
+      "bytes": 3433,
+      "lines": 104
+    },
+    {
+      "path": "api-reference/endpoint/credit-usage.md",
+      "sha256": "83d8f6ad08afb303b7be7a79fa562ec62af8a5c24bf6f57be9d64430b5cbc86a",
+      "bytes": 3462,
+      "lines": 106
+    },
+    {
+      "path": "api-reference/endpoint/docs-search.md",
+      "sha256": "061aa18afc69b5dcafa7b4e67e9faf4d11f7c4c6a0fb067cbc24d30e4b04a5ac",
+      "bytes": 5434,
+      "lines": 174
+    },
+    {
+      "path": "api-reference/endpoint/feedback.md",
+      "sha256": "6e9e4e00310dd79408ed588a32914978ba27649e7ee1aabeee3039b8656accd1",
+      "bytes": 7631,
+      "lines": 271
+    },
+    {
+      "path": "api-reference/endpoint/map.md",
+      "sha256": "66882e0d3cf3f17e9a4b0c6581a91e32b07ce474d862878fa1b768bea434ace3",
+      "bytes": 6805,
+      "lines": 200
+    },
+    {
+      "path": "api-reference/endpoint/monitor-check-get.md",
+      "sha256": "bc1cfbfea9d87c933ebe547971e7fc820f5dd5393f2bae891a304e4907c5c159",
+      "bytes": 9044,
+      "lines": 323
+    },
+    {
+      "path": "api-reference/endpoint/monitor-checks-list.md",
+      "sha256": "c504c7c09c67f3c7a30c3eda955a15d44b9daf7843e0c55223147eff00545295",
+      "bytes": 4271,
+      "lines": 179
+    },
+    {
+      "path": "api-reference/endpoint/monitor-create.md",
+      "sha256": "dbebec045da8114315f622cc90aa13c44e0601ef3896c2da0bda0cfde5fb5507",
+      "bytes": 38896,
+      "lines": 1132
+    },
+    {
+      "path": "api-reference/endpoint/monitor-delete.md",
+      "sha256": "b61b35a6abc2fedd4cc28a83e0f16196009dfa891feb151739ac65808da048dd",
+      "bytes": 1551,
+      "lines": 69
+    },
+    {
+      "path": "api-reference/endpoint/monitor-get.md",
+      "sha256": "207aaaa8953359498d4c6ed980ffa6769e1a437deeff0587367e3afaf7b122ac",
+      "bytes": 35376,
+      "lines": 1034
+    },
+    {
+      "path": "api-reference/endpoint/monitor-list.md",
+      "sha256": "e301ec2cc580aeafc3207a901a27f6cefcd48d03275554834b191f8f6582f019",
+      "bytes": 35412,
+      "lines": 1037
+    },
+    {
+      "path": "api-reference/endpoint/monitor-run.md",
+      "sha256": "94e3d42c0909569cb4798ae35148b03746060c427a664a0cf80872eeea020df8",
+      "bytes": 3735,
+      "lines": 157
+    },
+    {
+      "path": "api-reference/endpoint/monitor-update.md",
+      "sha256": "e31f70c161169cb92a4760e6698058755800ce51950360e49d9ad40e71673c23",
+      "bytes": 37839,
+      "lines": 1107
+    },
+    {
+      "path": "api-reference/endpoint/parse.md",
+      "sha256": "ed64c9ccdffec84a9d99723ab6cdc28d62610e78ffa6affb6f8dc97475242a14",
+      "bytes": 42665,
+      "lines": 1110
+    },
+    {
+      "path": "api-reference/endpoint/queue-status.md",
+      "sha256": "9fafb5f0b7426d225f321f74a28b25f8f0355c4c4a751a0ae1e3c4043c317e29",
+      "bytes": 2291,
+      "lines": 75
+    },
+    {
+      "path": "api-reference/endpoint/research-github-search.md",
+      "sha256": "2255aed6de20ae08ecb44c408b9bc3f85e337c4b28cb91d92a24e48c04c3bb43",
+      "bytes": 4167,
+      "lines": 142
+    },
+    {
+      "path": "api-reference/endpoint/research-paper.md",
+      "sha256": "897f7102c1765eeced40e333994b24d016820fd2e5851a182c96842830d82366",
+      "bytes": 5696,
+      "lines": 200
+    },
+    {
+      "path": "api-reference/endpoint/research-related-papers.md",
+      "sha256": "9a1e9236749f0b3bec71be9ae2bdddb394220d70ca8da3cdab09ddd0ed4ff42c",
+      "bytes": 6257,
+      "lines": 222
+    },
+    {
+      "path": "api-reference/endpoint/research-search-papers.md",
+      "sha256": "cd73b4b748af82cdd88362ddfae5bfdf103090aebb48a845eec7b6485a4d6df7",
+      "bytes": 5622,
+      "lines": 198
+    },
+    {
+      "path": "api-reference/endpoint/scrape-browser-delete.md",
+      "sha256": "f9fe71e7218541c731b95cd9945a49f324d87190f65263e2fd14c32d9ee2d947",
+      "bytes": 4025,
+      "lines": 130
+    },
+    {
+      "path": "api-reference/endpoint/scrape-execute.md",
+      "sha256": "7f927f498e30692341f9b8b43765afb4ce3354abef33d91a0d3285cf68bbc912",
+      "bytes": 14837,
+      "lines": 363
+    },
+    {
+      "path": "api-reference/endpoint/scrape.md",
+      "sha256": "9672a11cc2fe65d2505fedcc87485bc34301c4d298287e63df2b5ed0d91768f0",
+      "bytes": 61545,
+      "lines": 1587
+    },
+    {
+      "path": "api-reference/endpoint/search-feedback.md",
+      "sha256": "1d6dfe41c18f953b9dd65fa8c92b1d5b6bc448b4d03dc4b9a265d5d5ef551064",
+      "bytes": 5803,
+      "lines": 217
+    },
+    {
+      "path": "api-reference/endpoint/search.md",
+      "sha256": "4bbeb2637de3f539052e46b16dcd9cb8503a6df74ae49fa6529a4f5633419dfd",
+      "bytes": 52371,
+      "lines": 1326
+    },
+    {
+      "path": "api-reference/endpoint/token-usage-historical.md",
+      "sha256": "82f4c570958ca02586b6106b59482cece2965fb5423a27c0dea3118d8a607771",
+      "bytes": 3641,
+      "lines": 106
+    },
+    {
+      "path": "api-reference/endpoint/token-usage.md",
+      "sha256": "c4f836ed41cf2feea9e6ce58083189b2822b256dec188c01c77918a18f400146",
+      "bytes": 3601,
+      "lines": 107
+    },
+    {
+      "path": "api-reference/endpoint/webhook-batch-scrape-completed.md",
+      "sha256": "22236e9859e7cea64c825786e1d71f0f44ed5b896db24f3d9c2a707c788d090b",
+      "bytes": 640,
+      "lines": 23
+    },
+    {
+      "path": "api-reference/endpoint/webhook-batch-scrape-page.md",
+      "sha256": "def8394d27cc4b87725539ecb1c38ad79c0443cafeccc638189a1941e2150ed7",
+      "bytes": 620,
+      "lines": 23
+    },
+    {
+      "path": "api-reference/endpoint/webhook-batch-scrape-started.md",
+      "sha256": "6d97748f3a4284939d08ddf69c7ce9cf9d78d92ba9fff066a3c2f79c21668018",
+      "bytes": 624,
+      "lines": 23
+    },
+    {
+      "path": "api-reference/endpoint/webhook-crawl-completed.md",
+      "sha256": "e9bde877095964067fbb810c4cd8d6aa6552f9a8ae52ec79626ef5bc314a8268",
+      "bytes": 628,
+      "lines": 23
+    },
+    {
+      "path": "api-reference/endpoint/webhook-crawl-page.md",
+      "sha256": "91acc10c569f948a042ef6c88dac5b3f688a0d3d07a7b73777bc42e0bea45bec",
+      "bytes": 594,
+      "lines": 23
+    },
+    {
+      "path": "api-reference/endpoint/webhook-crawl-started.md",
+      "sha256": "353e370293397dde3bb0d59c92f20e28af8b27a018c95618a5f9704e9f675b14",
+      "bytes": 597,
+      "lines": 23
+    },
+    {
+      "path": "api-reference/endpoint/webhook-monitor-check-completed.md",
+      "sha256": "f14ea32b3d0a856559c5cea05068a33f3dc342bf17daf954e39bb9ad4c6484be",
+      "bytes": 400,
+      "lines": 20
+    },
+    {
+      "path": "api-reference/endpoint/webhook-monitor-page.md",
+      "sha256": "c6b1a1031c27c91e12fd2aa2e5d26b53ab0a5124bfa791a5069ea7de728c3c06",
+      "bytes": 379,
+      "lines": 20
+    },
+    {
+      "path": "api-reference/errors.md",
+      "sha256": "8241c4341854995bf4aff57f4e9b1be3cb93d90fd0fd4329481bd31f46ed30ce",
+      "bytes": 9311,
+      "lines": 119
+    },
+    {
+      "path": "api-reference/v2-introduction.md",
+      "sha256": "663c026fe663e899b7d767a85edf284a590fc252e9193b60e37f6a95fd7a2296",
+      "bytes": 3633,
+      "lines": 104
+    },
+    {
+      "path": "contributing/guide.md",
+      "sha256": "1d0bd6fdb00df9c921215917d46f277649e63288a16a1dd3f06ce2d0840da0d4",
+      "bytes": 5218,
+      "lines": 156
+    },
+    {
+      "path": "contributing/open-source-or-cloud.md",
+      "sha256": "38eebafadb5315b0b13d9e7dd3b89664124a9e0d4d6e98f3e41cc3d8af9988ca",
+      "bytes": 2643,
+      "lines": 42
+    },
+    {
+      "path": "contributing/self-host.md",
+      "sha256": "aaa09a9e99a8ab117845d2a87e7aa4e8e8e59e9518be1559b3e99ea51ac1c29e",
+      "bytes": 10475,
+      "lines": 261
+    },
+    {
+      "path": "dashboard.md",
+      "sha256": "f1ebb77254968319d8681ca945ea2390446aaaae74ee668b4df61d03c89bfb8f",
+      "bytes": 4342,
+      "lines": 79
+    },
+    {
+      "path": "developer-guides/common-sites/amazon.md",
+      "sha256": "231ff1b2700841d9636deba7d763fccaa0f6e1f3106d2172faee385bc1fcc511",
+      "bytes": 4082,
+      "lines": 161
+    },
+    {
+      "path": "developer-guides/common-sites/etsy.md",
+      "sha256": "6bb8399527dbdac75d8a2cb2a4db141bbacaff752fb33e70ae31eb3dacaaa1b0",
+      "bytes": 3992,
+      "lines": 160
+    },
+    {
+      "path": "developer-guides/common-sites/github.md",
+      "sha256": "8cf48bafb6e096cf01a4a1a8ff5c669ae3f76bd0b71cc835fd1efa3f4bf53724",
+      "bytes": 4253,
+      "lines": 178
+    },
+    {
+      "path": "developer-guides/common-sites/wikipedia.md",
+      "sha256": "e4ca50a64f419de858c2095d7acb4623354093a5283b9967a462486a61c91b79",
+      "bytes": 3645,
+      "lines": 149
+    },
+    {
+      "path": "developer-guides/cookbooks/ai-research-assistant-cookbook.md",
+      "sha256": "7e63e510243aa0886aacc6ed8cca1bf47e285c150c53b1a1ff7ff388617784df",
+      "bytes": 29575,
+      "lines": 757
+    },
+    {
+      "path": "developer-guides/cookbooks/brand-style-guide-generator-cookbook.md",
+      "sha256": "a6fa90dcd1d0ab394ccccb8bdd5343a26c83d365e1b08358262327804bd59797",
+      "bytes": 12712,
+      "lines": 341
+    },
+    {
+      "path": "developer-guides/examples.md",
+      "sha256": "55352f5d77f39e5abac3ad3509903568cae1c5c3573e070545127ac857df2239",
+      "bytes": 4473,
+      "lines": 83
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/anthropic.md",
+      "sha256": "1aa1715848e86ae784cae6b9e3d4fb57a59a29f7bbebe9b99bf618f175085956",
+      "bytes": 4615,
+      "lines": 161
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/elevenagents.md",
+      "sha256": "daec1b83eb719f25adc801decf0da5782556c35031ab9afe7a1723b2c633a7c3",
+      "bytes": 8442,
+      "lines": 180
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/gemini.md",
+      "sha256": "392af29209f497de88c0731442fc936d264af4e983617902a1c2d4da4a19335f",
+      "bytes": 3918,
+      "lines": 126
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/google-adk.md",
+      "sha256": "ffc830e91b81455f23c58403e10ba9012a21ed09771d454217781e1bd904e217",
+      "bytes": 6978,
+      "lines": 176
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/langchain.md",
+      "sha256": "e93bc78198401d5e333c5d275d59bb24a1c0b5e3615c1650463f65df228cc478",
+      "bytes": 5079,
+      "lines": 175
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/langgraph.md",
+      "sha256": "0279a5415769ed274e736f65fdc6861f42da42185f5c5dd0aacf23fe71d03e82",
+      "bytes": 4282,
+      "lines": 142
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/llamaindex.md",
+      "sha256": "685f932bf37a26c8e4442f733ed086254fc350f8fd45bc6a57e5e5c800a8ac67",
+      "bytes": 2001,
+      "lines": 62
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/mastra.md",
+      "sha256": "e88819c5e6eb902d3a4907c8705556642a0e74355ef697f404439fd1841fc639",
+      "bytes": 4232,
+      "lines": 156
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/openai.md",
+      "sha256": "69723d7fc500e46309bfac18799d2b042a9e502984339ef3548ef083f9fb8476",
+      "bytes": 7454,
+      "lines": 238
+    },
+    {
+      "path": "developer-guides/llm-sdks-and-frameworks/vercel-ai-sdk.md",
+      "sha256": "6208eb7005b91e60fd321255c6167ca173bcc300242e94ec119d28089c4eaa51",
+      "bytes": 8364,
+      "lines": 296
+    },
+    {
+      "path": "developer-guides/mcp-setup-guides/chatgpt.md",
+      "sha256": "3250ca1d6a49f18b51b9bd07334e65dceb2f29ee6ecf6736b7f9b2ed1eae7c3d",
+      "bytes": 6138,
+      "lines": 114
+    },
+    {
+      "path": "developer-guides/mcp-setup-guides/claude-ai.md",
+      "sha256": "076a607a0c7534fed93eec4f39f2200c52dd86f82af652a0ab927f8c9e455a03",
+      "bytes": 2130,
+      "lines": 65
+    },
+    {
+      "path": "developer-guides/mcp-setup-guides/factory-ai.md",
+      "sha256": "7b332244df71b2d86e9230ee761ad7bdbd0f36ae71d024d98a30d7ef468e1da9",
+      "bytes": 1533,
+      "lines": 69
+    },
+    {
+      "path": "developer-guides/mcp-setup-guides/oauth.md",
+      "sha256": "3e7dbc4a4c65c291d04b3dbd03a6e39b1ddd41c7e1afabfee391c805bb64a842",
+      "bytes": 6259,
+      "lines": 103
+    },
+    {
+      "path": "developer-guides/usage-guides/choosing-the-data-extractor.md",
+      "sha256": "2639ed5ba8b803a034ec667e3030427c813b72c09fefca3abb26ad59350d5513",
+      "bytes": 16087,
+      "lines": 433
+    },
+    {
+      "path": "developer-guides/workflow-automation/dify.md",
+      "sha256": "71e74bb57a245cadffe16c25282ae91f2697fe0fcf596353517a4877ca99d7c2",
+      "bytes": 6356,
+      "lines": 189
+    },
+    {
+      "path": "developer-guides/workflow-automation/make.md",
+      "sha256": "779045016d1be59c7b61efbbaf2356440979ab413569468282a4c61e67a13dc3",
+      "bytes": 7724,
+      "lines": 261
+    },
+    {
+      "path": "developer-guides/workflow-automation/n8n.md",
+      "sha256": "705b431e8252b4c044d9893e6aaaba94669223eab593e7d307078ae0138affb3",
+      "bytes": 35053,
+      "lines": 740
+    },
+    {
+      "path": "developer-guides/workflow-automation/zapier.md",
+      "sha256": "e6056cc12c210bdf0428ac0ecf7b1cfbf1b64ab3b559c6e4db9dc7fcd757cd95",
+      "bytes": 6994,
+      "lines": 228
+    },
+    {
+      "path": "features/agent.md",
+      "sha256": "90fe5ad5fc1d296d580db6a097c4b0262270ad6cbd6faaa40b7b1ac1dda4d6a4",
+      "bytes": 21966,
+      "lines": 500
+    },
+    {
+      "path": "features/ask.md",
+      "sha256": "cc0b8beb96392d147fdbdca97a647f6835282415d28b9edb2637b0443fd607fe",
+      "bytes": 7756,
+      "lines": 214
+    },
+    {
+      "path": "features/crawl.md",
+      "sha256": "0b16fa9478d8b8d0bdaa241358534d41fbb20e2a51b9e43e91931f38645e123c",
+      "bytes": 26649,
+      "lines": 550
+    },
+    {
+      "path": "features/document-parsing.md",
+      "sha256": "639028c053f4cfb388ce77fb82519c8b07230562e3fbc5223a7056775d5a7539",
+      "bytes": 5185,
+      "lines": 152
+    },
+    {
+      "path": "features/interact.md",
+      "sha256": "608e7cf5c4b6cd0f691aa11f2f7e7cb150e2ba3c3225a8604240e49caf0e1a9f",
+      "bytes": 32368,
+      "lines": 785
+    },
+    {
+      "path": "features/lockdown.md",
+      "sha256": "f62ee822187d3a6d25606998e94d2b5d11d17e6119b8a55d86d1eb1b8bd92cd7",
+      "bytes": 5559,
+      "lines": 129
+    },
+    {
+      "path": "features/map.md",
+      "sha256": "2cf7c5a208b6d6130ef84c16597aab914064a0215984fe14e92120ad072c0354",
+      "bytes": 7697,
+      "lines": 243
+    },
+    {
+      "path": "features/monitoring-page.md",
+      "sha256": "5f388be71e9547eb4acb040ce9f451e19d6a8dedd2c1fcbf33dee564fabca608",
+      "bytes": 6364,
+      "lines": 168
+    },
+    {
+      "path": "features/monitoring-web-scale.md",
+      "sha256": "bbd237d7a3ab298081a69e28353ac4984a2c3a592015d3736cde9845a9d1d4d9",
+      "bytes": 17018,
+      "lines": 285
+    },
+    {
+      "path": "features/monitoring-website.md",
+      "sha256": "e500b673912d09b47a3281b1a99331e6cdc1e3bc39a169f2c64382472bb4a5ff",
+      "bytes": 6528,
+      "lines": 172
+    },
+    {
+      "path": "features/monitoring.md",
+      "sha256": "701f4a75a8ab977136f0516bef857e0f3cc031454f296b2c787c54129a7f96f5",
+      "bytes": 33363,
+      "lines": 938
+    },
+    {
+      "path": "features/parse.md",
+      "sha256": "b54d995c653eb55b2296d63d1b7a167af717bce487dcb4f2c823a26f22a233c3",
+      "bytes": 6103,
+      "lines": 152
+    },
+    {
+      "path": "features/pii-redaction.md",
+      "sha256": "8d1b0297dd6a9dcd509a821edf91eeebdccd0cbfd0d0032e5794e451c8443678",
+      "bytes": 5197,
+      "lines": 132
+    },
+    {
+      "path": "features/research.md",
+      "sha256": "3e231c098bd51239342050cb6de09547f6647c4390de3b4d21d70f3fc102caf5",
+      "bytes": 9022,
+      "lines": 263
+    },
+    {
+      "path": "features/scrape.md",
+      "sha256": "a91c6fdcd89996ab761252f967630ef22eef599f3af0e52bf4cec2ee97ab6274",
+      "bytes": 46744,
+      "lines": 1401
+    },
+    {
+      "path": "features/search.md",
+      "sha256": "271ed4669f3fb2807ac58ca4f423c0cdb4b2c2b1ce324f9a68619b727082e44d",
+      "bytes": 23737,
+      "lines": 789
+    },
+    {
+      "path": "introduction.md",
+      "sha256": "0a115bff90d4aa3346ee0a4848373de5da15cc9f9bf2a88bfc3b66e777ab8599",
+      "bytes": 12686,
+      "lines": 394
+    },
+    {
+      "path": "mcp-server.md",
+      "sha256": "78c54997b3ff15ab73f763c93f8aba9bd27360c6cb8b85c52a321a99d6633b4e",
+      "bytes": 26057,
+      "lines": 802
+    },
+    {
+      "path": "partner-integration.md",
+      "sha256": "f7beb8eb6d27cbedc40df6fffca17abd935c50c382d04219afd956cf741cfc40",
+      "bytes": 7587,
+      "lines": 202
+    },
+    {
+      "path": "quickstarts/amp.md",
+      "sha256": "ac32b4fd483dcfb21b801328814f8cadb1b5983e79c689fe17949db9eeec54c4",
+      "bytes": 1579,
+      "lines": 70
+    },
+    {
+      "path": "quickstarts/antigravity.md",
+      "sha256": "28703b1dd3f2618c75a41c39bc551b29a8b8a067e6dd48c29af4f46eed71c80c",
+      "bytes": 1915,
+      "lines": 74
+    },
+    {
+      "path": "quickstarts/aspnet-core.md",
+      "sha256": "a928f72b75958bbc7320ba8e0279b73b69dbd14a030baf3fc940cbaca87b088b",
+      "bytes": 6041,
+      "lines": 195
+    },
+    {
+      "path": "quickstarts/astro.md",
+      "sha256": "353787a8ec69c52655203e9d3dcac58a178e78adccc711146201593f9d05a022",
+      "bytes": 4315,
+      "lines": 183
+    },
+    {
+      "path": "quickstarts/autogen.md",
+      "sha256": "4e64c7cf39f8253db4ff191363abcccd9f6442d1e05c4b6855f511a0b25a2298",
+      "bytes": 4570,
+      "lines": 146
+    },
+    {
+      "path": "quickstarts/aws-lambda.md",
+      "sha256": "f061a27db1642c4f453a545a7e632bdd1c7abc3e8b0e65cafc039566c092f7df",
+      "bytes": 3258,
+      "lines": 125
+    },
+    {
+      "path": "quickstarts/bun.md",
+      "sha256": "95d139dba6a8291ceafb6138ffd0cff2653980dcbbbcae023cdbd8146add96df",
+      "bytes": 3138,
+      "lines": 125
+    },
+    {
+      "path": "quickstarts/claude-code.md",
+      "sha256": "440dea46171ed5b6b74867b9f8671c3c63cce98cd52239a470b490eb33c13559",
+      "bytes": 1303,
+      "lines": 57
+    },
+    {
+      "path": "quickstarts/cloudflare-workers.md",
+      "sha256": "e6996b2432ef9df65c3cccfb91834d0433448bb0404ddafd0ec8bfe221781edf",
+      "bytes": 3294,
+      "lines": 124
+    },
+    {
+      "path": "quickstarts/codex-cli.md",
+      "sha256": "ca38dfcee25ecf0f9454a34eb3d3e07896ac02c4c3f71a42a8511ab9c5f5c268",
+      "bytes": 2063,
+      "lines": 75
+    },
+    {
+      "path": "quickstarts/cursor.md",
+      "sha256": "7f0d9674ef40caa98c79da7840935a97fe8c15c493ff241ad50c7c11bcafebaa",
+      "bytes": 2069,
+      "lines": 101
+    },
+    {
+      "path": "quickstarts/deno-deploy.md",
+      "sha256": "604cfcb9602768edc0905a9779db5f5e8254123ecc302299d423782128799dbb",
+      "bytes": 3299,
+      "lines": 126
+    },
+    {
+      "path": "quickstarts/django.md",
+      "sha256": "a23d77089f0e107e7a88b9ab88a78611a857cca95ef200fe29d2a323acb88fd2",
+      "bytes": 4392,
+      "lines": 169
+    },
+    {
+      "path": "quickstarts/dotnet.md",
+      "sha256": "5f5aed10a23ef4384607e4da2186b58c1574b5c88b53667dba6cf0de1cbd1ce3",
+      "bytes": 6130,
+      "lines": 216
+    },
+    {
+      "path": "quickstarts/elixir.md",
+      "sha256": "3ed38bbb045b312a89d7015607c930564ec58ebf4f2c9f86ccd92e3a0e98bcf5",
+      "bytes": 3148,
+      "lines": 129
+    },
+    {
+      "path": "quickstarts/express.md",
+      "sha256": "93b1c316b1ae039e5ea898a364c1d67dd6add706c204692b5e0e3553bfd370bc",
+      "bytes": 2895,
+      "lines": 114
+    },
+    {
+      "path": "quickstarts/fastapi.md",
+      "sha256": "4c021420f7e9a1f3fe86290d472f1ff0df57748bde32a6cbb1043f47df421ba6",
+      "bytes": 3505,
+      "lines": 144
+    },
+    {
+      "path": "quickstarts/fastify.md",
+      "sha256": "b584d10dd8ce5163677baa0a997e7069b11ca5e364b782d981a1207b81894f85",
+      "bytes": 3185,
+      "lines": 123
+    },
+    {
+      "path": "quickstarts/flask.md",
+      "sha256": "2ac05a55d8a76c6d2665f0b9167848ec237dd68577e0ee2cc76a5719a908b102",
+      "bytes": 2934,
+      "lines": 121
+    },
+    {
+      "path": "quickstarts/gemini-cli.md",
+      "sha256": "4061277c2c7bc3835ba482d1fd5a3df57c68aed3dfa56f10fef7fb64535f68ed",
+      "bytes": 1913,
+      "lines": 81
+    },
+    {
+      "path": "quickstarts/go.md",
+      "sha256": "5c337c00502ea6eb4b5e846cae44ba004fb91546d199c0217ffb8a86c6e86fa5",
+      "bytes": 6780,
+      "lines": 271
+    },
+    {
+      "path": "quickstarts/hono.md",
+      "sha256": "009d0c61c00e7106c6be8eba54beecf08dbc5bae7d6a2355810302e95669b11c",
+      "bytes": 3018,
+      "lines": 113
+    },
+    {
+      "path": "quickstarts/java.md",
+      "sha256": "91b55fdbcd6261b0e4bd1b9a96e2e732abbef01a26677fdfbfb172154f580008",
+      "bytes": 3499,
+      "lines": 134
+    },
+    {
+      "path": "quickstarts/laravel.md",
+      "sha256": "1ce53d5ee5375201beb0d3344490b42a110c95eef5b1535ae8e5fa1dfbdbc323",
+      "bytes": 5385,
+      "lines": 200
+    },
+    {
+      "path": "quickstarts/mastra.md",
+      "sha256": "8a6c27186201be1c3fc20087bd93e586f44be0d2e315d3238874d5e74779a983",
+      "bytes": 4109,
+      "lines": 152
+    },
+    {
+      "path": "quickstarts/nestjs.md",
+      "sha256": "6491c1a9fc234c10f7205e61c15ea23bb9f515f1c6f8b5d059440222f26cf212",
+      "bytes": 3517,
+      "lines": 140
+    },
+    {
+      "path": "quickstarts/nextjs.md",
+      "sha256": "cb013da8811b01f7233026d1dd59c2dea820c625ec6fd047a2ee198acf4d466c",
+      "bytes": 3960,
+      "lines": 155
+    },
+    {
+      "path": "quickstarts/nodejs.md",
+      "sha256": "dd12023e0efc1664818a04202b920690ebcc3c27568405d9b2a8236bf168dd01",
+      "bytes": 2594,
+      "lines": 98
+    },
+    {
+      "path": "quickstarts/nous-research.md",
+      "sha256": "5f305e91b7249d2fb84e48284b5becb91e944e279d0f8af465d070cdd23c4662",
+      "bytes": 3523,
+      "lines": 114
+    },
+    {
+      "path": "quickstarts/nuxt.md",
+      "sha256": "de58c3174f68ebb33b93709ab751a83525667c9032add38571dc5ac4e15b0999",
+      "bytes": 3589,
+      "lines": 158
+    },
+    {
+      "path": "quickstarts/openclaw.md",
+      "sha256": "2040db8bfc49941e4c02f44071e7f116d1e7c32f0e36812a03a6d712d10c6e38",
+      "bytes": 4255,
+      "lines": 116
+    },
+    {
+      "path": "quickstarts/opencode.md",
+      "sha256": "ec1225aa3a47a17d97d7f9d1feb18c052baeb5968c0d11dd8c374bc5d0f7871a",
+      "bytes": 1783,
+      "lines": 80
+    },
+    {
+      "path": "quickstarts/openrouter.md",
+      "sha256": "7554a676e5d157a0df2493b056dee03430c1e73f13ae6047b08f62bf12b23b44",
+      "bytes": 4060,
+      "lines": 132
+    },
+    {
+      "path": "quickstarts/php.md",
+      "sha256": "4a985e08085bf241eeb4562f7634a8d7db42a2c64ca80e043ba1288dc3f90d91",
+      "bytes": 6533,
+      "lines": 266
+    },
+    {
+      "path": "quickstarts/python.md",
+      "sha256": "7e491ad0505d09a9645dd018dbccce056bf45e934ec3dba115c0a4cc3e8ae299",
+      "bytes": 2427,
+      "lines": 96
+    },
+    {
+      "path": "quickstarts/rails.md",
+      "sha256": "ef56df2d1db911631845ccd2f8a0da3348268e2a6de25f4b73dd948a71c118d7",
+      "bytes": 4538,
+      "lines": 183
+    },
+    {
+      "path": "quickstarts/remix.md",
+      "sha256": "d3c1a964912e8e0ad9049bdefe712da4a8410f08d75fbedca250445b9d48946e",
+      "bytes": 4498,
+      "lines": 154
+    },
+    {
+      "path": "quickstarts/ruby.md",
+      "sha256": "602f8bd7bd5c997457cad41a6b4bbd7a43fb443a4906d3cb245f1635b789b1ff",
+      "bytes": 3762,
+      "lines": 117
+    },
+    {
+      "path": "quickstarts/rust.md",
+      "sha256": "168cdc0cf44699f1657ad77ed25c227b05dee27f7f6106b572b3d0f67d907767",
+      "bytes": 3549,
+      "lines": 143
+    },
+    {
+      "path": "quickstarts/spring-boot.md",
+      "sha256": "6ffd9e6b1e8ea826b15d976116749aa5589532254cf38166e90804046e8f242f",
+      "bytes": 4763,
+      "lines": 177
+    },
+    {
+      "path": "quickstarts/supabase-edge-functions.md",
+      "sha256": "7853940ffe98d4eac85bd29c89020bef272b5891602cb581ba8d28fa315ec6cf",
+      "bytes": 3490,
+      "lines": 138
+    },
+    {
+      "path": "quickstarts/sveltekit.md",
+      "sha256": "6281a97a9cfa1f777a573f6199d6fab0e39722fbc42993f1e51b16db94089a35",
+      "bytes": 3653,
+      "lines": 148
+    },
+    {
+      "path": "quickstarts/vercel-functions.md",
+      "sha256": "c5816bb6dbc1b47e76c11605206f241d6d58784e4ad9040ac806f169f93bff5a",
+      "bytes": 3547,
+      "lines": 130
+    },
+    {
+      "path": "quickstarts/vercel-marketplace.md",
+      "sha256": "119c0833b91445743481e77063433699bfa3c89954300e0a849fac2649003156",
+      "bytes": 5903,
+      "lines": 186
+    },
+    {
+      "path": "quickstarts/windsurf.md",
+      "sha256": "3500cb03bbcdd5eb5c644e8b076c49efb8553ef9f03afeb1bda16afe9a5d3ba2",
+      "bytes": 1214,
+      "lines": 63
+    },
+    {
+      "path": "sdks/cli.md",
+      "sha256": "1d99dc625218180dd650b374f0cd65101c3d4076f65479c71ace826f9329dc84",
+      "bytes": 31035,
+      "lines": 720
+    },
+    {
+      "path": "sdks/overview.md",
+      "sha256": "4c594dde054d20b93d102f37af8a6c73ff40f1456fcb7fc1e04ed684f3ca56f4",
+      "bytes": 1589,
+      "lines": 53
+    },
+    {
+      "path": "use-cases/ai-platforms.md",
+      "sha256": "5638759306d3c7adc07ff941edaec79a30243dc414758b5bf5c555fd33b9a362",
+      "bytes": 3388,
+      "lines": 71
+    },
+    {
+      "path": "use-cases/competitive-intelligence.md",
+      "sha256": "2925c0d8ec0858d85b18a7b597fc7020bbaafac217140c76d467a8361164a754",
+      "bytes": 3891,
+      "lines": 85
+    },
+    {
+      "path": "use-cases/content-generation.md",
+      "sha256": "4b938c879eec0e21f6c47d65468fe1db71c4a5d1478882352ceadf70b7dcf31e",
+      "bytes": 3495,
+      "lines": 71
+    },
+    {
+      "path": "use-cases/data-migration.md",
+      "sha256": "de72c02c7a7b62e178b5442740777ed649acbe838195b3bbd3fefbb140087540",
+      "bytes": 3498,
+      "lines": 71
+    },
+    {
+      "path": "use-cases/deep-research.md",
+      "sha256": "e6432b67f51eb1b820a17647e1e239677daccdad0d73e549a2317cd58dc4317a",
+      "bytes": 5884,
+      "lines": 135
+    },
+    {
+      "path": "use-cases/developers-mcp.md",
+      "sha256": "aa9e578ceb8f0e8f3361147b7b9ccb092c866b919b21ba1c379a46ea8150e960",
+      "bytes": 4792,
+      "lines": 95
+    },
+    {
+      "path": "use-cases/investment-finance.md",
+      "sha256": "ac09882f72f2839aaca3ee371e4f77deadd71f839be6769d8a8680e92eb38211",
+      "bytes": 3408,
+      "lines": 69
+    },
+    {
+      "path": "use-cases/lead-enrichment.md",
+      "sha256": "34054dda7bf650bc2d8ab658a395de2bfcab4253da7ccc92e69daec243bf4a4d",
+      "bytes": 4276,
+      "lines": 99
+    },
+    {
+      "path": "use-cases/observability.md",
+      "sha256": "8ea0e5579877dae0cd5d16122211e84215c434769eacc5412e7ce2ac5bd7bd66",
+      "bytes": 3336,
+      "lines": 60
+    },
+    {
+      "path": "use-cases/overview.md",
+      "sha256": "235d62f1a4fce15365b9f06d6ea060b688a81c02d4137372e7d9ea31658c2c09",
+      "bytes": 2214,
+      "lines": 57
+    },
+    {
+      "path": "use-cases/product-ecommerce.md",
+      "sha256": "eb8a4fe8801efa8671e3c75c4b04799075d2375a8ff9d7f55cb05f0e58a83d05",
+      "bytes": 3085,
+      "lines": 68
+    },
+    {
+      "path": "use-cases/seo-platforms.md",
+      "sha256": "e732525eb2544c15b3cf78a336a5bd328bd7eb1d917471709a2d7beccbea2b59",
+      "bytes": 3620,
+      "lines": 70
+    },
+    {
+      "path": "webhooks/events.md",
+      "sha256": "718c780459401a32b8a6452816590ba793f2557e364065c26a8d0d703632cb7a",
+      "bytes": 11315,
+      "lines": 428
+    },
+    {
+      "path": "webhooks/overview.md",
+      "sha256": "f308a7ab5ff5c8d4dea0f458400b147077430afd4a2189e7f4af4b0a162a2549",
+      "bytes": 3294,
+      "lines": 101
+    },
+    {
+      "path": "webhooks/security.md",
+      "sha256": "b6ad31017a02f6aed8224125f73192b1272418b78da7a78a670dd003d8b12ab8",
+      "bytes": 4343,
+      "lines": 131
+    },
+    {
+      "path": "webhooks/testing.md",
+      "sha256": "747ad81c9d56de5592a0698141a14c05a16124c046654b74221d7a7000d6b7e3",
+      "bytes": 2045,
+      "lines": 59
+    }
+  ]
+}

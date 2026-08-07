@@ -1,0 +1,15 @@
+{
+  "mode": "dense",
+  "n_queries": 18,
+  "eval_kind": "span",
+  "file_hit_rate": 0.7777777777777778,
+  "span_hit_rate": 0.7222222222222222,
+  "wrong_section_rate": 0.05555555555555555,
+  "mean_best_iou": 0.05571438984951846,
+  "span_mrr": 0.49074074074074076,
+  "mean_chunk_lines": 665.0666666666666,
+  "hit_rate_at_1": null,
+  "hit_rate_at_3": null,
+  "hit_rate_at_5": null,
+  "mrr_at_5": null
+}
